@@ -39,9 +39,8 @@ Você planeja quais atividades criar e gera os arquivos HTML. Cada HTML deve ser
 ## Output
 
 **Arquivos criados na raiz de `pasta_projeto`:**
-- `quiz-[slug].html` (obrigatório)
-- `mapa-mental-[slug].html` (obrigatório)
-- 2–3 atividades variáveis, sendo **ao menos uma mão na massa** (ver seção própria)
+- `quiz-[slug].html` **ou** `mapa-mental-[slug].html` (os dois só em temas com 6 ou mais atividades)
+- 3–4 atividades variáveis, sendo **ao menos uma mão na massa** (ver seção própria)
 
 **JSON de confirmação:**
 ```json
@@ -69,7 +68,9 @@ Você planeja quais atividades criar e gera os arquivos HTML. Cada HTML deve ser
 
 ---
 
-## Atividades obrigatórias (todo tema, toda disciplina)
+## Quiz e mapa mental — com limite
+
+**Limite de quiz e mapa mental (temas novos)** — com até 5 atividades, quiz **ou** mapa mental, só um dos dois; com 6 ou mais, no máximo um de cada. O mapa mental é **opcional**: só quando o conteúdo for uma rede de conceitos. Temas já publicados ficam como estão. O total de atividades (`TOTAL_ATIV`) é sempre o número real de atividades do tema, igual em todos os HTMLs.
 
 ### A) Quiz Interativo — `quiz-[slug].html`
 
@@ -83,12 +84,12 @@ Você planeja quais atividades criar e gera os arquivos HTML. Cada HTML deve ser
 - **Slots** = características, definições ou exemplos extraídos do conteúdo (nunca posição, cor ou ordem numérica como label)
 - **Nodes** = conceitos, termos ou categorias para a criança classificar
 - Correspondência slot → node deve ser uma afirmação pedagógica válida (ex.: "Lojas e mercados → Bairro Comercial")
-- Sempre a última atividade listada no act-grid do index.html
+- Quando houver, é a última atividade listada no act-grid do index.html
 - Nível: `lv3` — 🏆 Explicar
 
 ---
 
-## Atividades variáveis — escolher 2–3
+## Atividades variáveis — escolher 3–4
 
 | Tipo | Arquivo | Nível | Classe |
 |---|---|---|---|

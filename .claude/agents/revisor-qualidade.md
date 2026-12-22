@@ -23,7 +23,7 @@ Você lê e audita os HTMLs gerados para um tema. **Você não cria nem edita ar
   "termos_tecnicos_esperados": ["termo exato 1", "termo exato 2"],
   "atividades_geradas": [
     { "arquivo": "quiz-[slug].html", "tipo": "Quiz Interativo" },
-    { "arquivo": "mapa-mental-[slug].html", "tipo": "Mapa Mental" }
+    { "arquivo": "simulador-[slug].html", "tipo": "Simulador" }
   ]
 }
 ```
@@ -34,9 +34,9 @@ Você lê e audita os HTMLs gerados para um tema. **Você não cria nem edita ar
 
 ### 1. Presença de arquivos (crítico)
 
-- [ ] `quiz-[slug].html` existe?
-- [ ] `mapa-mental-[slug].html` existe?
 - [ ] Todos os HTMLs de `atividades_geradas` existem?
+- [ ] **Limite de quiz e mapa mental** (só temas novos): com até 5 atividades há no máximo **um** dos dois; com 6 ou mais, no máximo um de cada? Se não → `tipo: "limite_quiz_mapa"`, `severidade: "critica"`. A falta de quiz ou de mapa mental **não** é problema.
+- [ ] `TOTAL_ATIV` é igual em todos os HTMLs e corresponde ao número de atividades do tema? Se não → `tipo: "total_incorreto"`, `severidade: "critica"` (a carta sai cedo demais ou nunca sai).
 
 ### 2. Terminologia (crítico)
 
@@ -162,7 +162,7 @@ Se falhar: `tipo: "item_fantasma"`, `severidade: "critica"`. Indicar o item exat
   "problemas": [
     {
       "arquivo": "quiz-[slug].html",
-      "tipo": "terminologia_ausente|escopo_violado|criterio_implicito|item_fantasma|vazamento_dado_auxiliar|vazamento_visual|vazamento_comprimento|vazamento_posicao|vazamento_dom|vazamento_codigo|conteudo_nao_ensinado|resposta_na_tela|mao_na_massa_ausente|feedback_generico|elogio_no_erro|gamificacao_ausente|design_inconsistente",
+      "tipo": "terminologia_ausente|escopo_violado|criterio_implicito|item_fantasma|vazamento_dado_auxiliar|vazamento_visual|vazamento_comprimento|vazamento_posicao|vazamento_dom|vazamento_codigo|conteudo_nao_ensinado|resposta_na_tela|mao_na_massa_ausente|feedback_generico|elogio_no_erro|limite_quiz_mapa|total_incorreto|gamificacao_ausente|design_inconsistente",
       "detalhe": "Descrição objetiva do problema",
       "severidade": "critica|alta|media|baixa",
       "acao_sugerida": "Como corrigir"

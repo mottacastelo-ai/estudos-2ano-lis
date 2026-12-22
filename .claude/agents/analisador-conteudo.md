@@ -167,4 +167,5 @@ Se a foto de alguma página estiver desfocada, cortada ou ilegível:
 - ❌ Não incluir conceitos ausentes do PDF fornecido
 - ✅ Listar termos técnicos exatamente como aparecem no livro (texto literal, não paráfrase)
 - ✅ Registrar a página PDF de origem de cada tema (`paginas_pdf`)
+- ✅ **Limite de quiz e mapa mental (temas novos)** — com até 5 atividades, quiz **ou** mapa mental, só um dos dois; com 6 ou mais, no máximo um de cada. O mapa mental é **opcional**: só quando o conteúdo for uma rede de conceitos. Temas já publicados ficam como estão.
 - ✅ Parar após a proposta e aguardar aprovação explícita de Léo

@@ -106,7 +106,7 @@ Você edita `index.html` para integrar o novo tema ao portal. **Apenas isso — 
   </div>
   <hr class="sdiv">
   <div class="act-grid">
-    <!-- act-cards na ordem: atividades variáveis, quiz, mapa-mental por último -->
+    <!-- act-cards na ordem: atividades variáveis, quiz e/ou mapa-mental (se houver) por último -->
     <!-- Exemplo de act-card:
     <a class="act-card [nivel_classe]" href="[arquivo]">
       <div class="act-icon">[emoji]</div>
@@ -128,8 +128,8 @@ Você edita `index.html` para integrar o novo tema ao portal. **Apenas isso — 
 ### Ordem dos act-cards no act-grid
 
 1. Atividades variáveis (na ordem em que aparecem no JSON)
-2. Quiz Interativo
-3. Mapa Mental (sempre o último)
+2. Quiz Interativo (se houver)
+3. Mapa Mental (se houver, sempre o último)
 
 ---
 
@@ -211,7 +211,7 @@ Ao adicionar qualquer elemento novo no index.html (tab, botão, card), verificar
 - [ ] `href` dos act-cards batem exatamente com os arquivos gerados
 - [ ] Os 4 `src` do viewer usam `hq-[slug]-pg1.png` … `hq-[slug]-pg4.png`
 - [ ] Contadores atualizados (sidebar `d-count` + home `hstat`)
-- [ ] Mapa mental é o último act-card no act-grid
+- [ ] Se houver mapa mental, ele é o último act-card no act-grid
 - [ ] `div.livro-ref` com "📚 Livro p. [X–Y]" presente dentro do `.hq-card`
 - [ ] Classe `.livro-ref` definida no CSS do index.html
 - [ ] `object-fit: contain` na imagem (nunca `cover`)

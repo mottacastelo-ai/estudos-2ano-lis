@@ -134,7 +134,8 @@ PDF (inputs/livro.pdf) → [analisador-conteudo] → Proposta → ⏸ APROVAÇÃ
 10. **Teste de Coerência** — em toda atividade a instrução é clara, a resposta é possível com o que foi ensinado, e a tela **não a entrega**. Pergunta-chave: "quem nunca estudou o tema acertaria só lendo a tela?". Se sim, redesenhar. Medida, regra e classificação só aparecem depois da tentativa. Ver `gerador-atividades.md` e ERR-016.
 11. **Ao menos uma atividade mão na massa por tema** — manipular, simular, investigar ou construir, no ciclo prever → testar → ver a consequência → ajustar. Quiz, mapa mental, flashcards, memória, lacunas e arrastar em caixas não contam. É proposta já na Fase 0.
 12. **Feedback e embaralhamento** — alternativas embaralhadas a cada partida; feedback de erro explica o conceito sem elogiar. Ver ERR-017.
-13. **Modelos dos agentes** — `claude-opus-5-6` em análise pedagógica, geração de atividades e revisão pedagógica. Modelos menores (Sonnet, Haiku) nas tarefas mecânicas. Imagens continuam no Codex. O modelo fica no campo `model:` de cada agente.
+13. **Limite de quiz e mapa mental (temas novos)** — com até 5 atividades, quiz **ou** mapa mental, só um dos dois; com 6 ou mais, no máximo um de cada. O mapa mental é **opcional**: só quando o conteúdo for uma rede de conceitos. Temas já publicados ficam como estão.
+14. **Modelos dos agentes** — `claude-opus-5-6` em análise pedagógica, geração de atividades e revisão pedagógica. Modelos menores (Sonnet, Haiku) nas tarefas mecânicas. Imagens continuam no Codex. O modelo fica no campo `model:` de cada agente.
 
 ---
 

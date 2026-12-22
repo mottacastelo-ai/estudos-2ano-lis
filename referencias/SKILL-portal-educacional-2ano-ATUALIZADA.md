@@ -14,7 +14,7 @@ FOTOS → [FASE 0] Análise de escopo → Proposta estrutural → ⏸ AGUARDAR A
          ↓ (após aprovação)
          Separação por tema → Para cada tema:
            1. Prompt HQ (.md)                   ← entregue para uso externo por Léo
-           2. Atividades HTML (Quiz + variáveis + Mapa Mental)
+           2. Atividades HTML (Quiz ou Mapa Mental + variáveis)
            3. Atualização do index.html
            4. Entrega via Cowork
 ```
@@ -330,7 +330,9 @@ Lis: [resumo visual compacto]. [Personagem]: [resumo visual compacto].
 - [ ] Nenhuma atividade usa apenas paráfrases quando o objetivo é fixar o termo?
 - [ ] O conjunto cobre definição, identificação e aplicação dos termos do livro?
 
-### 4.1 Atividades obrigatórias (todo tema, toda disciplina)
+### 4.1 Quiz e mapa mental — com limite
+
+> **Limite de quiz e mapa mental (temas novos)** — com até 5 atividades, quiz **ou** mapa mental, só um dos dois; com 6 ou mais, no máximo um de cada. O mapa mental é **opcional**: só quando o conteúdo for uma rede de conceitos. Temas já publicados ficam como estão.
 
 #### A) Quiz Interativo
 - **Arquivo:** `quiz-[slug].html`
@@ -352,7 +354,7 @@ Lis: [resumo visual compacto]. [Personagem]: [resumo visual compacto].
 
 ### 4.2 Atividades variáveis
 
-Selecione **2–3 atividades** respeitando:
+Selecione **3–4 atividades** (ao menos uma mão na massa: manipular, simular, investigar ou construir) respeitando:
 1. Nenhuma deve repetir o tipo de interação de outro tema da mesma disciplina
 2. Deve cobrir pelo menos uma atividade de exploração ou prática
 3. Deve haver pelo menos uma atividade de criação/produção

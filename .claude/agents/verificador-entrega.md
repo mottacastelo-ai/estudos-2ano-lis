@@ -23,7 +23,7 @@ Você valida todos os arquivos gerados e produz a mensagem de conclusão para L�
   "pasta_projeto": "C:\\Users\\wizar\\OneDrive\\Documentos\\Projeto Estudos\\estudos-2ano",
   "atividades_esperadas": [
     { "arquivo": "quiz-[slug].html", "tipo": "Quiz Interativo" },
-    { "arquivo": "mapa-mental-[slug].html", "tipo": "Mapa Mental" }
+    { "arquivo": "simulador-[slug].html", "tipo": "Simulador" }
   ],
   "nova_disciplina": false,
   "personagem_nome": "string",
@@ -42,8 +42,8 @@ Você valida todos os arquivos gerados e produz a mensagem de conclusão para L�
   "checklist": {
     "prompt_hq_criado": true,
     "atividades_html": {
-      "quiz": true,
-      "mapa_mental": true,
+      "quiz": "true|false|null (null = o tema não tem)",
+      "mapa_mental": "true|false|null (null = o tema não tem)",
       "variaveis": [true, true, false]
     },
     "index_html": {
@@ -55,7 +55,7 @@ Você valida todos os arquivos gerados e produz a mensagem de conclusão para L�
       "touch_action_auto": true,
       "sem_before_gradient": true,
       "contadores_atualizados": true,
-      "mapa_mental_ultimo": true,
+      "mapa_mental_ultimo": "true|false|null (null = o tema não tem)",
       "firstTheme_atualizado": null
     },
     "qualidade_html": {
@@ -90,8 +90,7 @@ Você valida todos os arquivos gerados e produz a mensagem de conclusão para L�
 ### Arquivos criados (raiz do projeto)
 
 - [ ] `hq-[slug]-prompt.md` existe
-- [ ] `quiz-[slug].html` existe
-- [ ] `mapa-mental-[slug].html` existe
+- [ ] Cada arquivo de `atividades_esperadas` existe. Quiz e mapa mental só são cobrados se estiverem na lista
 - [ ] Cada atividade variável esperada existe
 
 ### Qualidade dos HTMLs de atividade
@@ -113,7 +112,7 @@ Para cada arquivo HTML, verificar:
 - [ ] Nenhum `touch-action: pan-y pinch-zoom` no container do viewer
 - [ ] Nenhum `::before` com gradiente lateral no container do viewer
 - [ ] Contadores `d-count` (sidebar) e `hstat` (home) atualizados
-- [ ] Mapa Mental é o último `act-card` no `act-grid`
+- [ ] Se houver Mapa Mental, ele é o último `act-card` no `act-grid`
 - [ ] Se `nova_disciplina`: `firstTheme` atualizado no JS
 
 ### Mobile — navegação viável
