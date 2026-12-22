@@ -105,7 +105,7 @@ Você planeja quais atividades criar e gera os arquivos HTML. Cada HTML deve ser
 | Construtor (mão na massa) | `construtor-[slug].html` | 🏆 Criar | `lv3` |
 
 **Regras de seleção — todas obrigatórias:**
-1. Nenhuma repete tipo de interação de outro tema da mesma disciplina (`atividades_existentes_disciplina`)
+1. Nenhuma repete tipo de interação de outro tema da mesma disciplina (`atividades_existentes_disciplina`). Exceção: o tipo mão na massa pode se repetir, com outra mecânica
 2. Pelo menos uma atividade de exploração ou prática
 3. Pelo menos uma atividade de criação/produção
 4. Pelo menos uma atividade predominantemente visual (regra do 2º ano)
@@ -259,7 +259,7 @@ Antes do clique, todas as opções devem ter o mesmo estilo visual (cor, borda, 
 Alternativas devem ter nível de detalhe equilibrado. Se a correta for ≥ 40% mais longa que a média das erradas em mais da metade das questões → redesenhar.
 
 **3c-4 — Posição fixa**
-Se as alternativas têm ordem fixa no código E a correta aparece sempre na mesma posição → embaralhar no load.
+Se as alternativas têm ordem fixa no código E a correta aparece sempre na mesma posição → embaralhar a cada partida.
 
 **3c-5 — Gabarito no DOM**
 Não armazenar gabarito em `data-correct`, `data-answer` ou atributos de elementos visíveis antes da interação. Manter apenas em variável JS interna.
@@ -283,7 +283,7 @@ A instrução precisa ser clara e a resposta precisa ser possível com o que foi
 > 2. **Foi ensinado?** O conceito necessário está em `termos_tecnicos`, `subtemas` ou no roteiro da HQ? Aponte onde. Detalhe decorado da história ou do livro ("quem chegou primeiro") não vale.
 > 3. **A tela não entrega?** Uma criança que **nunca estudou o tema** acertaria só comparando palavras, números, cores, medidas ou posições? Se sim, a atividade está reprovada.
 
-As três respostas precisam ser: sim, sim e "não acertaria". Se uma falhar, redesenhar antes de gerar o HTML.
+As três respostas precisam ser: sim, sim e "não acertaria". Se uma falhar em qualquer item, redesenhar antes de gerar o HTML.
 
 ### Exemplos
 
@@ -301,7 +301,7 @@ As três respostas precisam ser: sim, sim e "não acertaria". Se uma falhar, red
 - **Só depois da tentativa:** regra que resolve a questão, medida pedida, classificação do item, explicação.
 - **Pistas:** só quando a criança pede ou erra, da mais leve à mais forte. A última pode mostrar o caminho, nunca a resposta pronta.
 
-**Não é vazamento:** a evidência estar no texto ou na cena quando a habilidade é justamente ler, observar, medir ou calcular (interpretação de texto, leitura de gráfico, conta). A criança ainda precisa trabalhar o dado.
+**Não é vazamento:** a evidência estar no texto ou na cena quando a habilidade é justamente ler, observar, medir ou calcular (interpretação de texto, leitura de gráfico, conta). A criança ainda precisa trabalhar o dado: se o rótulo da peça for igual à meta, ou a regra estiver ao lado, volta a ser vazamento.
 
 **Para a Lis (7–8 anos):** instrução em uma frase curta, com exemplo visual quando ajudar. O exemplo não pode ser um dos itens do jogo.
 
@@ -311,13 +311,13 @@ As três respostas precisam ser: sim, sim e "não acertaria". Se uma falhar, red
 |---|---|
 | Arrastar / Ordenar | O enunciado diz o critério em uma frase curta. O item **não** traz o nome da caixa nem pista de cor. |
 | Jogo da Memória | Relação dos pares dita no enunciado (ex.: "Junte o símbolo e o nome"). |
-| Mapa Mental | Slots = categorias ou características (nunca posições). O texto do slot não repete a palavra do node. |
+| Mapa Mental | Slots = características, definições ou exemplos (nunca posições). O texto do slot não repete a palavra do node. |
 | Complete a Palavra / Caça-palavras | Palavras-alvo vêm dos termos técnicos do input. |
 | Verdadeiro ou Falso | A afirmação se decide com o que foi ensinado; o enunciado não traz a regra que a resolve. |
 | Quiz | Opções curtas que exigem conhecer o conceito. Embaralhar a cada partida. |
 | Simulador / Construtor / Investigador | Resultado oculto até a tentativa, inclusive em `aria-label`. |
 
-**Feedback:** o de erro explica a ideia com carinho e nunca elogia como se fosse acerto ("Correto!", "Isso mesmo!"). Explicações não citam a posição da opção, porque a ordem muda.
+**Feedback:** toda atividade diz qual item errou e por quê. O de erro explica a ideia com carinho e nunca elogia como se fosse acerto ("Correto!", "Isso mesmo!"). Explicações não citam a posição da opção, porque a ordem muda.
 
 ---
 
@@ -334,14 +334,14 @@ Todo tema precisa de pelo menos uma atividade de **manipular, simular, investiga
 
 **Requisitos:**
 
-1. A ação muda a cena, e **a consequência mostra o erro** antes de qualquer texto explicar.
+1. A ação muda a cena, e **o resultado do teste mostra o erro** (transborda, falta, erra o alvo) antes de qualquer texto explicar. A criança pode tentar de novo.
 2. Trata um **erro comum** do conteúdo, com feedback específico para ele.
 3. A resposta (medida, regra, classificação) só aparece depois da tentativa.
 4. Os desafios variam a cada partida e ficam mais difíceis aos poucos.
 5. Funciona com toque, mouse e teclado; som com opção de silenciar; respeita `prefers-reduced-motion`.
 6. Só usa conteúdo e termos do tema. JS determinístico, sem IA em tempo de execução.
 
-**Não conta como mão na massa:** quiz, mapa mental, verdadeiro ou falso, flashcards, jogo da memória, caça-palavras, completar lacuna, e arrastar ou classificar itens em caixas. "Criador" só conta se as escolhas mudarem o resultado; preencher um modelo com texto livre não conta.
+**Não conta como mão na massa:** quiz, mapa mental, verdadeiro ou falso, flashcards, jogo da memória, caça-palavras, completar lacuna, ordenar sílabas, e arrastar ou classificar itens em caixas. "Criador" e "Ilustrador" só contam se as escolhas mudarem o resultado; preencher um modelo com texto livre não conta.
 
 **Referência de mecânica:** `../estudos/matematica/giros-angulos/simulador-giros-angulos.html` (o aluno gira, testa e só então vê a medida). Reaproveitar o ciclo, não a cena.
 
