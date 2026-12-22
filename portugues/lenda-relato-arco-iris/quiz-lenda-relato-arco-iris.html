@@ -339,49 +339,57 @@ const questions = [
     text: "Qual é o nome da serpente colorida da lenda?",
     options: ["Oxumarê", "Iracema", "Boitatá"],
     correctText: "Oxumarê",
-    feedback: "Isso mesmo! Oxumarê é a serpente que brilha como o arco-íris. 🐍🌈"
+    elogio: "Isso mesmo!",
+    feedback: "Oxumarê é a serpente que brilha como o arco-íris. 🐍🌈"
   },
   {
     text: "Xangô é conhecido, na lenda, como o quê?",
     options: ["O Senhor do Trovão", "O Senhor das Águas", "O Senhor do Vento"],
     correctText: "O Senhor do Trovão",
-    feedback: "Exato! Xangô era o Senhor do Trovão. ⚡"
+    elogio: "Exato!",
+    feedback: "Xangô era o Senhor do Trovão. ⚡"
   },
   {
     text: "Onde Xangô recebia visitas em seu palácio?",
     options: ["Na sala do trono", "No jardim", "Na cozinha"],
     correctText: "Na sala do trono",
-    feedback: "Muito bem! Na sala do trono ele recebia visitas. 👑"
+    elogio: "Muito bem!",
+    feedback: "Na sala do trono ele recebia visitas. 👑"
   },
   {
     text: "O que a serpente Oxumarê forma no céu, segundo a lenda?",
     options: ["Um arco-íris", "Uma nuvem escura", "Uma estrela cadente"],
     correctText: "Um arco-íris",
-    feedback: "Isso! Oxumarê brilha no céu como um arco-íris. 🌈"
+    elogio: "Isso!",
+    feedback: "Oxumarê brilha no céu como um arco-íris. 🌈"
   },
   {
     text: "Quais materiais usamos no relato de experimento do arco-íris?",
     options: ["Folha em branco, copo com água e lanterna", "Tesoura, cola e papel colorido", "Lápis, borracha e régua"],
     correctText: "Folha em branco, copo com água e lanterna",
-    feedback: "Correto! Esse é o Material do experimento. 📄🥛🔦"
+    elogio: "Correto!",
+    feedback: "O Material do experimento é folha em branco, copo com água e lanterna. 📄🥛🔦"
   },
   {
     text: "O que aparece na folha depois de fazer o experimento?",
     options: ["Um arco-íris", "Um desenho a lápis", "Uma mancha escura"],
     correctText: "Um arco-íris",
-    feedback: "Isso mesmo! Um pequeno arco-íris aparece na folha. ✨"
+    elogio: "Isso mesmo!",
+    feedback: "Um pequeno arco-íris aparece na folha. ✨"
   },
   {
     text: "Por que aparece o arco-íris no experimento?",
     options: ["Porque a luz branca se separa em cores", "Porque a água muda de cor sozinha", "Porque a lanterna pinta a folha"],
     correctText: "Porque a luz branca se separa em cores",
-    feedback: "Exato! A luz branca se separa em cores ao passar pela água. 💡"
+    elogio: "Exato!",
+    feedback: "A luz branca se separa em cores ao passar pela água. 💡"
   },
   {
     text: "Segundo Pingo Prisma, o que uma lenda faz?",
     options: ["Conta o encanto", "Explica com números", "Mostra um mapa"],
     correctText: "Conta o encanto",
-    feedback: "Isso! A lenda conta o encanto, e o relato de experimento explica o porquê. 💧"
+    elogio: "Isso!",
+    feedback: "A lenda conta o encanto, e o relato de experimento explica o porquê. 💧"
   }
 ];
 
@@ -476,7 +484,7 @@ function selectAnswer(index, isCorrect, shuffled) {
     document.getElementById('feedback-icon').textContent = '❌';
   }
 
-  document.getElementById('feedback-text').textContent = q.feedback;
+  document.getElementById('feedback-text').textContent = isCorrect ? q.elogio + ' ' + q.feedback : q.feedback;
 
   const btnNext = document.getElementById('btn-next');
   btnNext.style.display = 'block';

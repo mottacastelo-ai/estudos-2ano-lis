@@ -239,42 +239,50 @@ var todasPerguntas = [
   {
     texto: "Quanto é 5 + 7?",
     opcoes: ["11", "12", "13"],
-    correta: 1
+    correta: 1,
+    explica: "Separe o 5 em 3 e 2: 7 + 3 = 10 e 10 + 2 = 12."
   },
   {
     texto: "16 − 4 = quanto?",
     opcoes: ["11", "12", "13"],
-    correta: 1
+    correta: 1,
+    explica: "16 é 10 + 6. Tire 4 do 6 e sobram 2: 10 + 2 = 12."
   },
   {
     texto: "No material dourado, ao juntar 10 unidades formamos:",
     opcoes: ["Uma unidade", "Uma dezena", "Uma centena"],
-    correta: 1
+    correta: 1,
+    explica: "10 unidades juntas formam 1 dezena, como a barrinha do material dourado."
   },
   {
     texto: "Quanto é 20 + 30?",
     opcoes: ["40", "50", "60"],
-    correta: 1
+    correta: 1,
+    explica: "2 dezenas mais 3 dezenas são 5 dezenas. Isso é 50."
   },
   {
     texto: "Quanto é 40 − 10?",
     opcoes: ["20", "30", "50"],
-    correta: 1
+    correta: 1,
+    explica: "4 dezenas menos 1 dezena são 3 dezenas. Isso é 30."
   },
   {
     texto: "Na reta numérica, qual número vem logo depois de 12?",
     opcoes: ["11", "13", "14"],
-    correta: 1
+    correta: 1,
+    explica: "Na reta numérica, andamos 1 para a frente: 12 + 1 = 13."
   },
   {
     texto: "No pasto havia 17 vacas: 11 marrons e 6 brancas. Quantas a mais eram marrons?",
     opcoes: ["3", "5", "7"],
-    correta: 1
+    correta: 1,
+    explica: "Para saber quantas a mais, fazemos uma subtração: 11 − 6 = 5."
   },
   {
     texto: "Em abril, foram 10 dias de sol e 20 dias de chuva. Quantos dias a mais choveu?",
     opcoes: ["5", "10", "15"],
-    correta: 1
+    correta: 1,
+    explica: "Para saber quantos a mais, fazemos uma subtração: 20 − 10 = 10."
   }
 ];
 
@@ -320,7 +328,7 @@ function iniciarQuiz() {
     var shuffled = embaralhar(indices);
     var novasOpcoes = shuffled.map(function(i) { return p.opcoes[i]; });
     var novaCorreta = shuffled.indexOf(p.correta);
-    return { texto: p.texto, opcoes: novasOpcoes, correta: novaCorreta };
+    return { texto: p.texto, opcoes: novasOpcoes, correta: novaCorreta, explica: p.explica };
   });
   indiceAtual = 0;
   acertos = 0;
@@ -364,7 +372,7 @@ function responder(idx) {
   if (!acertou) btns[p.correta].className = 'option-btn correct';
 
   var fb = document.getElementById('feedbackMsg');
-  fb.textContent = acertou ? '✅ Muito bem! Resposta certa!' : '❌ Ops! A resposta certa está marcada em verde.';
+  fb.textContent = acertou ? '✅ Muito bem! Resposta certa!' : '❌ Ops! A resposta certa está marcada em verde. ' + p.explica;
   fb.className = 'feedback-msg show ' + (acertou ? 'ok' : 'nok');
 
   document.getElementById('btnNext').className = 'btn-next show';

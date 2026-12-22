@@ -343,49 +343,57 @@ const questions = [
     text: "O que os números 1º, 2º, 3º indicam?",
     options: ["Ordem, posição ou classificação", "Quantidade de coisas", "Tamanho dos objetos"],
     correctText: "Ordem, posição ou classificação",
-    feedback: "Isso mesmo! Números ordinais indicam ordem, posição ou classificação — como numa corrida!"
+    elogio: "Isso mesmo!",
+    feedback: "Números ordinais indicam ordem, posição ou classificação — como numa corrida!"
   },
   {
     text: "Como se escreve 4º por extenso?",
     options: ["Quarto", "Quatro", "Primeiro"],
     correctText: "Quarto",
-    feedback: "Perfeito! 4º se lê 'quarto'. O carro amarelo ficou em quarto lugar!"
+    elogio: "Perfeito!",
+    feedback: "4º se lê 'quarto'. O carro amarelo ficou em quarto lugar!"
   },
   {
     text: "Na corrida de carros, o carro vermelho está em qual lugar?",
     options: ["1º (primeiro)", "2º (segundo)", "3º (terceiro)"],
     correctText: "1º (primeiro)",
-    feedback: "Exato! O carro vermelho chegou em 1º lugar — primeiro!"
+    elogio: "Exato!",
+    feedback: "O carro vermelho chegou em 1º lugar — primeiro!"
   },
   {
     text: "Quem recebe a medalha de ouro numa competição?",
     options: ["O 1º colocado", "O 2º colocado", "O 3º colocado"],
     correctText: "O 1º colocado",
-    feedback: "Muito bem! A medalha de ouro vai para o 1º colocado — o primeiro a chegar!"
+    elogio: "Muito bem!",
+    feedback: "A medalha de ouro vai para o 1º colocado — o primeiro a chegar!"
   },
   {
     text: "Como se escreve 10º por extenso?",
     options: ["Décimo", "Oitavo", "Nono"],
     correctText: "Décimo",
-    feedback: "Ótimo! 10º = décimo. Depois do nono (9º) vem o décimo (10º)!"
+    elogio: "Ótimo!",
+    feedback: "10º = décimo. Depois do nono (9º) vem o décimo (10º)!"
   },
   {
     text: "Qual número ordinal vem logo depois do 7º?",
     options: ["8º (oitavo)", "6º (sexto)", "9º (nono)"],
     correctText: "8º (oitavo)",
-    feedback: "Correto! Depois do sétimo (7º) vem o oitavo (8º)!"
+    elogio: "Correto!",
+    feedback: "Depois do sétimo (7º) vem o oitavo (8º)!"
   },
   {
     text: "Como se escreve 11º por extenso?",
     options: ["Décimo primeiro", "Décimo", "Onze"],
     correctText: "Décimo primeiro",
-    feedback: "Mandou bem! 11º = décimo primeiro. É o que vem depois do décimo!"
+    elogio: "Mandou bem!",
+    feedback: "11º = décimo primeiro. É o que vem depois do décimo!"
   },
   {
     text: "Na fila do ônibus, quem entrou antes: quem está em 3º ou em 5º lugar?",
     options: ["Quem está em 3º lugar", "Quem está em 5º lugar", "São iguais"],
     correctText: "Quem está em 3º lugar",
-    feedback: "Isso aí! Quem está em 3º lugar entrou antes — está mais na frente da fila!"
+    elogio: "Isso aí!",
+    feedback: "Quem está em 3º lugar entrou antes — está mais na frente da fila!"
   }
 ];
 
@@ -483,7 +491,7 @@ function selectAnswer(index, isCorrect, shuffled) {
     document.getElementById('feedback-icon').textContent = '❌';
   }
 
-  document.getElementById('feedback-text').textContent = q.feedback;
+  document.getElementById('feedback-text').textContent = isCorrect ? q.elogio + ' ' + q.feedback : q.feedback;
 
   const btnNext = document.getElementById('btn-next');
   btnNext.style.display = 'block';

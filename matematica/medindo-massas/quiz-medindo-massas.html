@@ -239,42 +239,50 @@ var todasPerguntas = [
   {
     texto: "Para que serve a balança de dois pratos?",
     opcoes: ["Para comparar a massa de dois objetos", "Para medir o tempo", "Para medir o comprimento"],
-    correta: 0
+    correta: 0,
+    explica: "Colocamos um objeto em cada prato para ver qual tem mais massa."
   },
   {
     texto: "Quando os dois pratos da balança ficam na mesma altura, os objetos têm:",
     opcoes: ["Cores diferentes", "A mesma massa", "Tamanhos iguais sempre"],
-    correta: 1
+    correta: 1,
+    explica: "Se nenhum prato desce, nenhum objeto é mais pesado. A massa é a mesma."
   },
   {
     texto: "Qual é a abreviação de QUILOGRAMA?",
     opcoes: ["kg", "qg", "gr"],
-    correta: 0
+    correta: 0,
+    explica: "O k vem de quilo e o g vem de grama: kg."
   },
   {
     texto: "Qual é a abreviação de GRAMA?",
     opcoes: ["gr", "g", "gm"],
-    correta: 1
+    correta: 1,
+    explica: "Grama começa com g. A abreviação é só essa letra."
   },
   {
     texto: "1 quilograma equivale a quantas gramas?",
     opcoes: ["100 gramas", "1000 gramas", "10 gramas"],
-    correta: 1
+    correta: 1,
+    explica: "Quilo quer dizer mil. Então 1 quilograma são 1000 gramas."
   },
   {
     texto: "Um saco de arroz costuma ser vendido em:",
     opcoes: ["Quilograma", "Grama", "Metro"],
-    correta: 0
+    correta: 0,
+    explica: "O saco de arroz é pesado, por isso usamos o quilograma. Metro mede comprimento."
   },
   {
     texto: "Comparada com uma pedra grande, uma pena é um objeto:",
     opcoes: ["Pesado", "Leve", "Do mesmo tamanho"],
-    correta: 1
+    correta: 1,
+    explica: "A pena tem bem menos massa que a pedra grande. Por isso é leve."
   },
   {
     texto: "Um pacote de 600 g e outro de 400 g, juntos, têm:",
     opcoes: ["1000 g (1 kg)", "200 g", "1 g"],
-    correta: 0
+    correta: 0,
+    explica: "600 + 400 = 1000. E 1000 gramas formam 1 quilograma."
   }
 ];
 
@@ -320,7 +328,7 @@ function iniciarQuiz() {
     var shuffled = embaralhar(indices);
     var novasOpcoes = shuffled.map(function(i) { return p.opcoes[i]; });
     var novaCorreta = shuffled.indexOf(p.correta);
-    return { texto: p.texto, opcoes: novasOpcoes, correta: novaCorreta };
+    return { texto: p.texto, opcoes: novasOpcoes, correta: novaCorreta, explica: p.explica };
   });
   indiceAtual = 0;
   acertos = 0;
@@ -365,7 +373,7 @@ function responder(idx) {
   if (!acertou) btns[p.correta].className = 'option-btn correct';
 
   var fb = document.getElementById('feedbackMsg');
-  fb.textContent = acertou ? '✅ Muito bem! Resposta certa!' : '❌ Ops! A resposta certa está marcada em verde.';
+  fb.textContent = acertou ? '✅ Muito bem! Resposta certa!' : '❌ Ops! A resposta certa está marcada em verde. ' + p.explica;
   fb.className = 'feedback-msg show ' + (acertou ? 'ok' : 'nok');
 
   document.getElementById('btnNext').className = 'btn-next show';

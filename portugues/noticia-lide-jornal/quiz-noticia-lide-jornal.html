@@ -339,49 +339,57 @@ const questions = [
     text: "O que é uma notícia?",
     options: ["Um texto que conta um fato real que aconteceu", "Uma história inventada de faz de conta", "Uma receita de comida"],
     correctText: "Um texto que conta um fato real que aconteceu",
-    feedback: "Isso mesmo! A notícia conta um fato que realmente aconteceu. 📰"
+    elogio: "Isso mesmo!",
+    feedback: "A notícia conta um fato que realmente aconteceu. 📰"
   },
   {
     text: "O lide de uma notícia é formado por várias perguntas. Qual delas faz parte do lide?",
     options: ["Onde aconteceu?", "Qual é a comida favorita do repórter?", "Quantas notícias existem no mundo?"],
     correctText: "Onde aconteceu?",
-    feedback: "Exato! O lide reúne perguntas como o quê, quem, quando, onde, como e por quê. ❓"
+    elogio: "Exato!",
+    feedback: "O lide reúne perguntas como o quê, quem, quando, onde, como e por quê. ❓"
   },
   {
     text: "O que é a legenda de uma foto na notícia?",
     options: ["O texto embaixo da foto que explica a imagem", "O título da notícia", "O nome do jornal"],
     correctText: "O texto embaixo da foto que explica a imagem",
-    feedback: "Muito bem! A legenda explica o que a foto está mostrando. 🖼️"
+    elogio: "Muito bem!",
+    feedback: "A legenda explica o que a foto está mostrando. 🖼️"
   },
   {
     text: "Para que serve o título de uma notícia?",
     options: ["Para resumir o assunto em poucas palavras", "Para contar toda a notícia em detalhes", "Para assinar quem escreveu o texto"],
     correctText: "Para resumir o assunto em poucas palavras",
-    feedback: "Isso aí! O título dá um resumo rápido do que vem a seguir. 🏷️"
+    elogio: "Isso aí!",
+    feedback: "O título dá um resumo rápido do que vem a seguir. 🏷️"
   },
   {
     text: "No jornal falado da televisão, quem fica no estúdio apresentando as notícias?",
     options: ["Os âncoras", "O entrevistado", "A câmera"],
     correctText: "Os âncoras",
-    feedback: "Correto! Os âncoras apresentam as notícias sentados no estúdio. 🎙️"
+    elogio: "Correto!",
+    feedback: "Os âncoras apresentam as notícias sentados no estúdio. 🎙️"
   },
   {
     text: "Quem vai até o local do acontecimento para contar a notícia ao vivo?",
     options: ["O repórter de rua", "O âncora", "O entrevistado"],
     correctText: "O repórter de rua",
-    feedback: "Muito bem! O repórter de rua entra direto do lugar onde tudo aconteceu. 🎤"
+    elogio: "Muito bem!",
+    feedback: "O repórter de rua entra direto do lugar onde tudo aconteceu. 🎤"
   },
   {
     text: "No roteiro do jornal falado, o que costuma vir logo no início?",
     options: ["Cumprimentos e um resumo das notícias", "A despedida", "A entrada do repórter"],
     correctText: "Cumprimentos e um resumo das notícias",
-    feedback: "Isso mesmo! O jornal começa com cumprimentos e um resumo do que vem por aí. 👋"
+    elogio: "Isso mesmo!",
+    feedback: "O jornal começa com cumprimentos e um resumo do que vem por aí. 👋"
   },
   {
     text: "Numa notícia sobre um eclipse solar visto no Piauí, qual é o fato noticiado?",
     options: ["O eclipse solar observado no Piauí", "Um jogo de futebol", "Uma receita de bolo"],
     correctText: "O eclipse solar observado no Piauí",
-    feedback: "Exato! O fato noticiado é o acontecimento real contado na notícia. 🌘"
+    elogio: "Exato!",
+    feedback: "O fato noticiado é o acontecimento real contado na notícia. 🌘"
   }
 ];
 
@@ -476,7 +484,7 @@ function selectAnswer(index, isCorrect, shuffled) {
     document.getElementById('feedback-icon').textContent = '❌';
   }
 
-  document.getElementById('feedback-text').textContent = q.feedback;
+  document.getElementById('feedback-text').textContent = isCorrect ? q.elogio + ' ' + q.feedback : q.feedback;
 
   const btnNext = document.getElementById('btn-next');
   btnNext.style.display = 'block';

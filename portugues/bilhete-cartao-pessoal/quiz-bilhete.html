@@ -274,7 +274,8 @@ var questoesOriginais = [
       "Uma redação longa sobre um tema"
     ],
     correta: 0,
-    feedback: "Isso mesmo! O bilhete é uma mensagem curta e informal que escrevemos para alguém."
+    elogio: "Isso mesmo!",
+    feedback: "O bilhete é uma mensagem curta e informal que escrevemos para alguém."
   },
   {
     pergunta: "Quem é o DESTINATÁRIO de um bilhete?",
@@ -285,7 +286,8 @@ var questoesOriginais = [
       "O professor que corrige o texto"
     ],
     correta: 2,
-    feedback: "Correto! O destinatário é a pessoa para quem o bilhete foi escrito — quem vai receber."
+    elogio: "Correto!",
+    feedback: "O destinatário é a pessoa para quem o bilhete foi escrito — quem vai receber."
   },
   {
     pergunta: "Quem é o REMETENTE de um bilhete?",
@@ -296,7 +298,8 @@ var questoesOriginais = [
       "Quem guarda o bilhete na gaveta"
     ],
     correta: 1,
-    feedback: "Muito bem! O remetente é a pessoa que escreve e envia o bilhete."
+    elogio: "Muito bem!",
+    feedback: "O remetente é a pessoa que escreve e envia o bilhete."
   },
   {
     pergunta: "Qual é a diferença entre cartão pessoal e cartão virtual?",
@@ -307,7 +310,8 @@ var questoesOriginais = [
       "O cartão virtual só pode ser enviado pelo correio"
     ],
     correta: 2,
-    feedback: "Ótimo! O cartão pessoal é escrito à mão no papel, enquanto o cartão virtual é enviado pela internet."
+    elogio: "Ótimo!",
+    feedback: "O cartão pessoal é escrito à mão no papel, enquanto o cartão virtual é enviado pela internet."
   },
   {
     pergunta: "O que é o NARRADOR de uma história?",
@@ -318,7 +322,8 @@ var questoesOriginais = [
       "O vilão que atrapalha tudo"
     ],
     correta: 2,
-    feedback: "Exato! O narrador é quem conta a história — a voz que nos guia pelo texto."
+    elogio: "Exato!",
+    feedback: "O narrador é quem conta a história — a voz que nos guia pelo texto."
   },
   {
     pergunta: "Qual dessas partes NÃO pertence a um bilhete?",
@@ -329,7 +334,8 @@ var questoesOriginais = [
       "Assinatura (de quem é)"
     ],
     correta: 2,
-    feedback: "Correto! Índice e sumário são partes de livros. O bilhete tem: destinatário, assunto, data e assinatura."
+    elogio: "Correto!",
+    feedback: "Índice e sumário são partes de livros. O bilhete tem: destinatário, assunto, data e assinatura."
   }
 ];
 
@@ -356,6 +362,7 @@ function prepararQuestoes() {
       pergunta: q.pergunta,
       opcoes: opcoes,
       corretaTexto: corretaTexto,
+      elogio: q.elogio,
       feedback: q.feedback
     };
   });
@@ -416,8 +423,9 @@ function responder(idx) {
   }
 
   var fb = document.getElementById('feedback-box');
-  fb.textContent = (acertou ? '✅ ' : '❌ ') + q.feedback;
+  fb.textContent = acertou ? '✅ ' + q.elogio + ' ' + q.feedback : '❌ ' + q.feedback;
   fb.className = 'feedback-box ' + (acertou ? 'correct' : 'wrong');
+  fb.style.display = 'block';
 
   var btnNext = document.getElementById('btn-next');
   btnNext.style.display = 'block';

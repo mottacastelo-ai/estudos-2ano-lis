@@ -159,42 +159,50 @@ var todasPerguntas = [
   {
     enunciado: "O número 47 tem quantas dezenas e quantas unidades?",
     opcoes: ["4 dezenas e 7 unidades", "7 dezenas e 4 unidades", "4 dezenas e 4 unidades"],
-    correta: 0
+    correta: 0,
+    explica: "47 = 40 + 7. São 4 dezenas e 7 unidades."
   },
   {
     enunciado: "Qual é o vizinho imediatamente anterior de 80?",
     opcoes: ["81", "79", "78"],
-    correta: 1
+    correta: 1,
+    explica: "O vizinho anterior vem logo antes: 80 − 1 = 79."
   },
   {
     enunciado: "Qual é o vizinho imediatamente posterior de 59?",
     opcoes: ["58", "61", "60"],
-    correta: 2
+    correta: 2,
+    explica: "O vizinho posterior vem logo depois: 59 + 1 = 60."
   },
   {
     enunciado: "Como se escreve por extenso o número 35?",
     opcoes: ["trinta e cinco", "três e cinco", "trinta e três"],
-    correta: 0
+    correta: 0,
+    explica: "35 = 30 + 5. O 30 é trinta e o 5 é cinco."
   },
   {
     enunciado: "Qual número tem 6 dezenas e 8 unidades?",
     opcoes: ["86", "68", "60"],
-    correta: 1
+    correta: 1,
+    explica: "6 dezenas são 60. Com mais 8 unidades, formamos 68."
   },
   {
     enunciado: "O sistema decimal usa quantos algarismos diferentes?",
     opcoes: ["9", "8", "10"],
-    correta: 2
+    correta: 2,
+    explica: "Os algarismos são 0, 1, 2, 3, 4, 5, 6, 7, 8 e 9."
   },
   {
     enunciado: "Uma caixa tem 72 laranjas e outra tem 65 laranjas. Qual caixa tem mais?",
     opcoes: ["A caixa com 65 laranjas", "A caixa com 72 laranjas", "As duas têm a mesma quantidade"],
-    correta: 1
+    correta: 1,
+    explica: "72 tem 7 dezenas. 65 tem só 6 dezenas. Então 72 é maior."
   },
   {
     enunciado: "Qual número vem na sequência? 75, 76, 77, ___",
     opcoes: ["79", "76", "78"],
-    correta: 2
+    correta: 2,
+    explica: "A sequência aumenta de 1 em 1: 77 + 1 = 78."
   }
 ];
 
@@ -213,7 +221,7 @@ var perguntas = embaralhar(todasPerguntas).map(function(q) {
   var ordem = embaralhar(opcIndexes);
   var novasOpcoes = ordem.map(function(i) { return q.opcoes[i]; });
   var novaCorreta = ordem.indexOf(q.correta);
-  return { enunciado: q.enunciado, opcoes: novasOpcoes, correta: novaCorreta };
+  return { enunciado: q.enunciado, opcoes: novasOpcoes, correta: novaCorreta, explica: q.explica };
 });
 
 var indice = 0;
@@ -284,7 +292,7 @@ function responder(idx) {
     botoes[q.correta].classList.add('correta');
     playSound('wrong');
     fb.className = 'feedback-box err';
-    fb.textContent = '❌ Ops! A resposta certa é: ' + q.opcoes[q.correta];
+    fb.textContent = '❌ Ops! A resposta certa é: ' + q.opcoes[q.correta] + '. ' + q.explica;
   }
   fb.style.display = 'block';
   document.getElementById('btn-proxima').style.display = 'block';

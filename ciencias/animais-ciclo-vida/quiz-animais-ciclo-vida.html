@@ -141,49 +141,57 @@ const questions = [
     text: "O que acontece com o corpo do cachorro ao longo da vida?",
     options: ["Ele fica sempre igual 😐", "Ele cresce e muda com o tempo 🐶", "Ele para de crescer quando filhote 🛑"],
     correct: 1,
-    feedback: "Isso mesmo! Todos os animais crescem e mudam com o tempo — é o ciclo de vida!"
+    elogio: "Isso mesmo!",
+    feedback: "Todos os animais crescem e mudam com o tempo — é o ciclo de vida!"
   },
   {
     text: "O que é um animal OVÍPARO?",
     options: ["Animal que nasce da barriga da mãe 🤰", "Animal que nasce de ovos 🥚", "Animal que não tem filhotes 🚫"],
     correct: 1,
-    feedback: "Correto! Ovíparo vem de 'ovo' — são os animais que nascem de ovos, como patos, cobras e tartarugas."
+    elogio: "Correto!",
+    feedback: "Ovíparo vem de 'ovo' — são os animais que nascem de ovos, como patos, cobras e tartarugas."
   },
   {
     text: "Qual fase da vida vem depois de filhote?",
     options: ["Idoso 👴", "Adulto 🐕", "Bebê 👶"],
     correct: 1,
-    feedback: "Muito bem! A ordem é: filhote → adulto → idoso."
+    elogio: "Muito bem!",
+    feedback: "A ordem é: filhote → adulto → idoso."
   },
   {
     text: "Qual dessas coisas TODOS os animais fazem ao longo da vida?",
     options: ["Voam pelo céu ✈️", "Crescem e se alimentam 🌱", "Vivem só na água 🌊"],
     correct: 1,
-    feedback: "Parabéns! Crescer, se alimentar, respirar e ter filhotes são características de todos os animais."
+    elogio: "Parabéns!",
+    feedback: "Crescer, se alimentar, respirar e ter filhotes são características de todos os animais."
   },
   {
     text: "O que é um animal VIVÍPARO?",
     options: ["Animal que nasce de ovos 🥚", "Animal que nasce da barriga da mãe 🤰", "Animal que vive na água 🌊"],
     correct: 1,
-    feedback: "Isso! Vivíparo é o animal que nasce da barriga da mãe, como cães, gatos e seres humanos."
+    elogio: "Isso!",
+    feedback: "Vivíparo é o animal que nasce da barriga da mãe, como cães, gatos e seres humanos."
   },
   {
     text: "Qual é a última fase da vida de um animal?",
     options: ["Filhote 🐣", "Adulto 🐕", "Idoso 🐾"],
     correct: 2,
-    feedback: "Correto! A última fase é o idoso, quando o animal já viveu muito."
+    elogio: "Correto!",
+    feedback: "A última fase é o idoso, quando o animal já viveu muito."
   },
   {
     text: "Por que os seres humanos precisam de animais?",
     options: ["Só para brincar 🎮", "Para alimento e companhia, entre outras razões 🤝", "Não precisam de animais ❌"],
     correct: 1,
-    feedback: "Muito bem! Os seres humanos dependem dos animais de muitas formas — alimento, companhia e mais."
+    elogio: "Muito bem!",
+    feedback: "Os seres humanos dependem dos animais de muitas formas — alimento, companhia e mais."
   },
   {
     text: "Qual desses animais NÃO é ovíparo?",
     options: ["Tartaruga 🐢", "Galinha 🐔", "Cachorro 🐶"],
     correct: 2,
-    feedback: "Perfeito! O cachorro é vivíparo — nasce da barriga da mãe. Tartaruga e galinha são ovíparos — nascem de ovos."
+    elogio: "Perfeito!",
+    feedback: "O cachorro é vivíparo — nasce da barriga da mãe. Tartaruga e galinha são ovíparos — nascem de ovos."
   }
 ];
 
@@ -209,8 +217,21 @@ function playSound(type) {
   }
 }
 
+// Embaralha as alternativas e atualiza o índice da correta
+function embaralharAlternativas(q, campoOpcoes, campoCorreta) {
+  var originais = q[campoOpcoes];
+  var ordem = originais.map(function(_, i) { return i; });
+  for (var i = ordem.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp;
+  }
+  q[campoOpcoes] = ordem.map(function(k) { return originais[k]; });
+  q[campoCorreta] = ordem.indexOf(q[campoCorreta]);
+}
+
 function renderQuestion() {
   const q = questions[current];
+  embaralharAlternativas(q, 'options', 'correct');
   document.getElementById('q-num').textContent = 'Pergunta ' + (current + 1);
   document.getElementById('q-text').textContent = q.text;
   document.getElementById('prog-label').textContent = 'Pergunta ' + (current + 1) + ' de 8';
@@ -238,7 +259,7 @@ function selectOption(idx) {
     btns[idx].classList.add('correct');
     score++;
     playSound('correct');
-    fb.textContent = '✅ ' + q.feedback;
+    fb.textContent = '✅ ' + q.elogio + ' ' + q.feedback;
     fb.className = 'feedback-box correct-fb show';
   } else {
     btns[idx].classList.add('wrong');

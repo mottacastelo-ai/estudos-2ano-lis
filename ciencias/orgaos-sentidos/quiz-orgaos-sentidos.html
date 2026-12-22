@@ -83,14 +83,14 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); min-height: 100
 </div>
 <script>
 const questions = [
-  { text: "Qual órgão usamos para sentir cheiros?", options: ["Os olhos 👀","O nariz 👃","A língua 👅"], correct: 1, feedback: "Correto! O nariz é o órgão do olfato — ele capta os cheiros ao redor!" },
-  { text: "Com qual órgão sentimos o gosto dos alimentos?", options: ["A pele 🤚","Os ouvidos 👂","A língua 👅"], correct: 2, feedback: "Isso! A língua é o órgão do paladar — ela percebe os sabores: doce, salgado, azedo e amargo." },
-  { text: "Qual órgão nos ajuda a ver as cores e as formas?", options: ["Os olhos 👀","O nariz 👃","Os ouvidos 👂"], correct: 0, feedback: "Perfeito! Os olhos são o órgão da visão — nos ajudam a enxergar tudo ao redor!" },
-  { text: "Com qual órgão sentimos se algo está quente ou frio?", options: ["A língua 👅","Os olhos 👀","A pele 🤚"], correct: 2, feedback: "Muito bem! A pele é o órgão do tato — ela percebe frio, calor, dor e textura." },
-  { text: "Qual órgão usamos para ouvir sons e músicas?", options: ["Os ouvidos 👂","O nariz 👃","A pele 🤚"], correct: 0, feedback: "Correto! Os ouvidos são o órgão da audição — captam todos os sons!" },
-  { text: "Na atividade da pipoca, qual sentido percebeu o cheiro do milho estourando?", options: ["Visão 👀","Olfato 👃","Tato 🤚"], correct: 1, feedback: "Isso! O olfato (nariz) percebe o cheiro da pipoca sendo preparada." },
-  { text: "Uma pessoa com deficiência visual pode ler textos em Braille. Qual sentido ela usa?", options: ["Visão 👀","Audição 👂","Tato 🤚"], correct: 2, feedback: "Exato! O tato (pele e dedos) permite sentir o relevo das letras Braille." },
-  { text: "Quantos sentidos os seres humanos têm?", options: ["3 sentidos","5 sentidos","7 sentidos"], correct: 1, feedback: "Perfeito! Temos 5 sentidos: visão, audição, olfato, paladar e tato." }
+  { text: "Qual órgão usamos para sentir cheiros?", options: ["Os olhos 👀","O nariz 👃","A língua 👅"], correct: 1, elogio: "Correto!", feedback: "O nariz é o órgão do olfato — ele capta os cheiros ao redor!" },
+  { text: "Com qual órgão sentimos o gosto dos alimentos?", options: ["A pele 🤚","Os ouvidos 👂","A língua 👅"], correct: 2, elogio: "Isso!", feedback: "A língua é o órgão do paladar — ela percebe os sabores: doce, salgado, azedo e amargo." },
+  { text: "Qual órgão nos ajuda a ver as cores e as formas?", options: ["Os olhos 👀","O nariz 👃","Os ouvidos 👂"], correct: 0, elogio: "Perfeito!", feedback: "Os olhos são o órgão da visão — nos ajudam a enxergar tudo ao redor!" },
+  { text: "Com qual órgão sentimos se algo está quente ou frio?", options: ["A língua 👅","Os olhos 👀","A pele 🤚"], correct: 2, elogio: "Muito bem!", feedback: "A pele é o órgão do tato — ela percebe frio, calor, dor e textura." },
+  { text: "Qual órgão usamos para ouvir sons e músicas?", options: ["Os ouvidos 👂","O nariz 👃","A pele 🤚"], correct: 0, elogio: "Correto!", feedback: "Os ouvidos são o órgão da audição — captam todos os sons!" },
+  { text: "Na atividade da pipoca, qual sentido percebeu o cheiro do milho estourando?", options: ["Visão 👀","Olfato 👃","Tato 🤚"], correct: 1, elogio: "Isso!", feedback: "O olfato (nariz) percebe o cheiro da pipoca sendo preparada." },
+  { text: "Uma pessoa com deficiência visual pode ler textos em Braille. Qual sentido ela usa?", options: ["Visão 👀","Audição 👂","Tato 🤚"], correct: 2, elogio: "Exato!", feedback: "O tato (pele e dedos) permite sentir o relevo das letras Braille." },
+  { text: "Quantos sentidos os seres humanos têm?", options: ["3 sentidos","5 sentidos","7 sentidos"], correct: 1, elogio: "Perfeito!", feedback: "Temos 5 sentidos: visão, audição, olfato, paladar e tato." }
 ];
 let current = 0, score = 0, answered = false;
 function playSound(type) {
@@ -107,8 +107,21 @@ function playSound(type) {
     o.start(); o.stop(ctx.currentTime+0.4);
   }
 }
+// Embaralha as alternativas e atualiza o índice da correta
+function embaralharAlternativas(q, campoOpcoes, campoCorreta) {
+  var originais = q[campoOpcoes];
+  var ordem = originais.map(function(_, i) { return i; });
+  for (var i = ordem.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp;
+  }
+  q[campoOpcoes] = ordem.map(function(k) { return originais[k]; });
+  q[campoCorreta] = ordem.indexOf(q[campoCorreta]);
+}
+
 function renderQuestion() {
   const q = questions[current];
+  embaralharAlternativas(q, 'options', 'correct');
   document.getElementById('q-num').textContent = 'Pergunta ' + (current+1);
   document.getElementById('q-text').textContent = q.text;
   document.getElementById('prog-label').textContent = 'Pergunta ' + (current+1) + ' de 8';
@@ -131,7 +144,7 @@ function selectOption(idx) {
   if (idx === q.correct) {
     btns[idx].classList.add('correct'); score++;
     playSound('correct');
-    fb.textContent = '✅ ' + q.feedback;
+    fb.textContent = '✅ ' + q.elogio + ' ' + q.feedback;
     fb.className = 'feedback-box correct-fb show';
   } else {
     btns[idx].classList.add('wrong'); btns[q.correct].classList.add('correct');

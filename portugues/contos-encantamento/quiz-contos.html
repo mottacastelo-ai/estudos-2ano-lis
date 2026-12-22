@@ -337,49 +337,58 @@ const questions = [
     text: "Qual expressão costuma abrir um conto de encantamento?",
     options: ["Era uma vez", "Fim da história", "Bom dia para você"],
     correctText: "Era uma vez",
-    feedback: "Isso mesmo! \"Era uma vez\" abre muitos contos de encantamento. 📖"
+    elogio: "Isso mesmo!",
+    feedback: "\"Era uma vez\" abre muitos contos de encantamento. 📖"
   },
   {
     text: "\"Há muito, muito tempo\" quer dizer que a história aconteceu:",
     options: ["Em um passado distante", "Hoje de manhã bem cedo", "Daqui a muitos anos"],
     correctText: "Em um passado distante",
-    feedback: "Certinho! Essa expressão mostra um passado bem distante. ⏳"
+    elogio: "Certinho!",
+    feedback: "Essa expressão mostra um passado bem distante. ⏳"
   },
   {
     text: "Qual destes é uma das personagens de \"O flautista de Hamelin\"?",
     options: ["O flautista", "A princesa", "O gigante"],
     correctText: "O flautista",
-    feedback: "Muito bem! O flautista é a personagem principal do conto. 🪈"
+    elogio: "Muito bem!",
+    feedback: "O flautista é a personagem principal do conto. 🪈"
   },
   {
     text: "Quem seguiu o flautista até o rio quando ele tocou a melodia?",
     options: ["Os ratos", "Os cavalos", "Os pássaros"],
     correctText: "Os ratos",
-    feedback: "Isso! Os ratos seguiram a melodia da flauta até o rio. 🐀"
+    elogio: "Isso!",
+    feedback: "Os ratos seguiram a melodia da flauta até o rio. 🐀"
   },
   {
     text: "Qual é o elemento mágico do conto do flautista?",
     options: ["A flauta", "A coroa", "O espelho"],
     correctText: "A flauta",
-    feedback: "Exato! A flauta é o elemento mágico dessa história. ✨"
+    elogio: "Exato!",
+    feedback: "A flauta é o elemento mágico dessa história. ✨"
   },
   {
     text: "Como se chama o problema que complica a vida das personagens?",
     options: ["Conflito", "Desfecho", "Título"],
     correctText: "Conflito",
-    feedback: "Muito bem! O conflito é o problema que complica a história. ⚡"
+    elogio: "Muito bem!",
+    feedback: "O conflito é o problema que complica a história. ⚡"
   },
   {
     text: "Quando o conflito é solucionado, a história chega ao seu:",
     options: ["Desfecho", "Começo", "Conflito"],
     correctText: "Desfecho",
-    feedback: "Certinho! Conflito resolvido, história no desfecho. ✅"
+    elogio: "Certinho!",
+    feedback: "Quando o conflito é resolvido, a história chega ao desfecho.",
+    comemora: "✅"
   },
   {
     text: "Qual expressão mostra que o conto teve um final feliz?",
     options: ["E viveram felizes para sempre", "Há muito, muito tempo", "Era uma vez"],
     correctText: "E viveram felizes para sempre",
-    feedback: "Isso aí! Essa frase fecha o conto com um final feliz. 💖"
+    elogio: "Isso aí!",
+    feedback: "\"E viveram felizes para sempre\" fecha o conto com um final feliz. 💖"
   },
   {
     text: "No livro, a palavra PRAGA quer dizer:",
@@ -389,7 +398,8 @@ const questions = [
       "Apego grande ao dinheiro das pessoas"
     ],
     correctText: "Animal que causa danos a muitas pessoas",
-    feedback: "Muito bem! Em Hamelin, os ratos eram a praga da cidade. 🐀"
+    elogio: "Muito bem!",
+    feedback: "Praga é um animal que causa danos a muitas pessoas. Em Hamelin, os ratos eram a praga da cidade. 🐀"
   },
   {
     text: "E a expressão EM VÃO quer dizer:",
@@ -399,7 +409,8 @@ const questions = [
       "Querer muito mais do que precisa"
     ],
     correctText: "Esforço que não alcança o resultado",
-    feedback: "Isso mesmo! Em vão é quando a gente tenta e não consegue. 🙃"
+    elogio: "Isso mesmo!",
+    feedback: "Em vão é quando a gente tenta e não consegue. 🙃"
   }
 ];
 
@@ -496,7 +507,7 @@ function selectAnswer(index, isCorrect, shuffled) {
     document.getElementById('feedback-icon').textContent = '❌';
   }
 
-  document.getElementById('feedback-text').textContent = q.feedback;
+  document.getElementById('feedback-text').textContent = isCorrect ? q.elogio + ' ' + q.feedback + (q.comemora ? ' ' + q.comemora : '') : q.feedback;
 
   const btnNext = document.getElementById('btn-next');
   btnNext.style.display = 'block';

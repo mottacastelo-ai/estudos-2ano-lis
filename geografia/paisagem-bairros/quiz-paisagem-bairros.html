@@ -82,6 +82,12 @@
     animation: shake 0.5s ease;
   }
   .option-btn:disabled { cursor: not-allowed; }
+  .feedback {
+    display: none; margin-top: 16px; padding: 14px 18px; border-radius: 14px;
+    font-size: 1.1rem; font-weight: 700;
+    background: #FEE2E2; color: #B91C1C; border: 2px solid #FCA5A5;
+  }
+  .feedback.show { display: block; }
   .next-btn {
     display: none; width: 100%; max-width: 600px;
     background: var(--primary); color: #fff; border: none;
@@ -156,6 +162,7 @@
 <div class="card" id="quizCard">
   <div class="question-text" id="questionText"></div>
   <div class="options" id="optionsContainer"></div>
+  <div class="feedback" id="feedback"></div>
 </div>
 
 <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Próxima ➡️</button>
@@ -176,7 +183,8 @@ const questions = [
       { text: "Só as casas e prédios", correct: false },
       { text: "Tudo que vemos naquele lugar — árvores, casas, pessoas e ruas", correct: true },
       { text: "Apenas as plantas e árvores", correct: false }
-    ]
+    ],
+    explica: "Paisagem é tudo o que vemos: árvores, casas, pessoas e ruas."
   },
   {
     text: "Qual é o tipo de bairro onde as pessoas MORAM principalmente?",
@@ -184,7 +192,8 @@ const questions = [
       { text: "Bairro industrial", correct: false },
       { text: "Bairro comercial", correct: false },
       { text: "Bairro residencial", correct: true }
-    ]
+    ],
+    explica: "No bairro residencial ficam as casas e os apartamentos onde as pessoas moram."
   },
   {
     text: "Um bairro com muitas LOJAS, BANCOS e SUPERMERCADOS é chamado de:",
@@ -192,7 +201,8 @@ const questions = [
       { text: "Bairro de uso misto", correct: false },
       { text: "Bairro comercial", correct: true },
       { text: "Bairro periférico", correct: false }
-    ]
+    ],
+    explica: "Comercial vem de comércio: lugar de lojas, bancos e supermercados."
   },
   {
     text: "Onde ficam as FÁBRICAS de uma cidade?",
@@ -200,7 +210,8 @@ const questions = [
       { text: "Bairro industrial", correct: true },
       { text: "Bairro residencial", correct: false },
       { text: "Bairro comercial", correct: false }
-    ]
+    ],
+    explica: "Indústria é outro nome para fábrica. Por isso o bairro é industrial."
   },
   {
     text: "Os bairros PERIFÉRICOS ficam:",
@@ -208,7 +219,8 @@ const questions = [
       { text: "No centro da cidade, perto de tudo", correct: false },
       { text: "Longe do centro, com menos serviços públicos", correct: true },
       { text: "Só perto de fábricas", correct: false }
-    ]
+    ],
+    explica: "Bairros periféricos ficam longe do centro e têm menos serviços públicos."
   },
   {
     text: "Um bairro que tem CASAS junto com LOJAS e SERVIÇOS é chamado de:",
@@ -216,7 +228,8 @@ const questions = [
       { text: "Bairro industrial", correct: false },
       { text: "Bairro residencial", correct: false },
       { text: "Bairro de uso misto", correct: true }
-    ]
+    ],
+    explica: "Misto quer dizer misturado: casas, lojas e serviços no mesmo bairro."
   },
   {
     text: "Qual destes é um elemento NATURAL da paisagem de um bairro?",
@@ -224,7 +237,8 @@ const questions = [
       { text: "Um prédio de apartamentos", correct: false },
       { text: "Uma árvore grande", correct: true },
       { text: "Um semáforo", correct: false }
-    ]
+    ],
+    explica: "A árvore existe na natureza. O prédio e o semáforo foram feitos por pessoas."
   },
   {
     text: "Qual é a diferença entre um elemento NATURAL e um elemento CONSTRUÍDO na paisagem?",
@@ -232,7 +246,8 @@ const questions = [
       { text: "Os dois são feitos pelo ser humano", correct: false },
       { text: "Naturais existem na natureza; construídos foram feitos pelo ser humano", correct: true },
       { text: "Os naturais são mais bonitos", correct: false }
-    ]
+    ],
+    explica: "A árvore é natural, porque é da natureza. O prédio é construído por pessoas."
   }
 ];
 
@@ -253,8 +268,17 @@ function playSound(correct) {
   });
 }
 
+// Embaralha as alternativas (cada opção já leva a marca de correta)
+function embaralharAlternativas(q) {
+  for (var i = q.options.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = q.options[i]; q.options[i] = q.options[j]; q.options[j] = tmp;
+  }
+}
+
 function render() {
   const q = questions[current];
+  embaralharAlternativas(q);
   document.getElementById('questionText').textContent = q.text;
   const container = document.getElementById('optionsContainer');
   container.innerHTML = '';
@@ -265,6 +289,8 @@ function render() {
     btn.onclick = () => selectOption(btn, opt.correct);
     container.appendChild(btn);
   });
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').textContent = '';
   document.getElementById('nextBtn').style.display = 'none';
   document.getElementById('progressFill').style.width = ((current / questions.length) * 100) + '%';
   document.getElementById('progressLabel').textContent = `Questão ${current + 1} de ${questions.length}`;
@@ -286,6 +312,9 @@ function selectOption(btn, correct) {
     playSound(false);
     const q = questions[current];
     q.options.forEach((opt, i) => { if (opt.correct) allBtns[i].classList.add('correct'); });
+    const fb = document.getElementById('feedback');
+    fb.textContent = '❌ Não foi dessa vez! Veja a resposta certa em verde. ' + q.explica;
+    fb.className = 'feedback show';
   }
   const nextBtn = document.getElementById('nextBtn');
   nextBtn.style.display = 'block';

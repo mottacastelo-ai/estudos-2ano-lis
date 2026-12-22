@@ -162,42 +162,50 @@ var todasPerguntas = [
   {
     enunciado: "Em 24 + 15, no algoritmo em colunas, qual conta se faz primeiro?",
     opcoes: ["4 + 5 (as unidades)", "2 + 1 (as dezenas)", "2 + 5 (mistura colunas)"],
-    correta: 0
+    correta: 0,
+    explica: "Primeiro somamos as unidades: 4 + 5 = 9. Depois, as dezenas: 2 + 1 = 3."
   },
   {
     enunciado: "Arme e efetue: quanto é 52 + 35?",
     opcoes: ["77", "97", "87"],
-    correta: 2
+    correta: 2,
+    explica: "Unidades: 2 + 5 = 7. Dezenas: 5 + 3 = 8. O resultado é 87."
   },
   {
     enunciado: "Estratégia de somar 11: 37 + 11 é soma 10 (→47) e depois soma 1. Qual é o resultado?",
     opcoes: ["48", "47", "58"],
-    correta: 0
+    correta: 0,
+    explica: "37 + 10 = 47. Depois, 47 + 1 = 48."
   },
   {
     enunciado: "Estratégia de somar 9: 47 + 9 é soma 10 (→57) e depois tira 1. Qual é o resultado?",
     opcoes: ["57", "46", "56"],
-    correta: 2
+    correta: 2,
+    explica: "47 + 10 = 57. Depois, 57 − 1 = 56."
   },
   {
     enunciado: "Somando três parcelas: quanto é 13 + 24 + 12?",
     opcoes: ["39", "49", "59"],
-    correta: 1
+    correta: 1,
+    explica: "13 + 24 = 37. Depois, 37 + 12 = 49."
   },
   {
     enunciado: "Por decomposição, 20 + 16 = 20 + 10 + 6. Qual é o resultado?",
     opcoes: ["26", "46", "36"],
-    correta: 2
+    correta: 2,
+    explica: "20 + 10 = 30. Depois, 30 + 6 = 36."
   },
   {
     enunciado: "Qual instrumento pode conferir o resultado de uma adição de dois dígitos?",
     opcoes: ["A calculadora", "A régua", "O dicionário"],
-    correta: 0
+    correta: 0,
+    explica: "A calculadora faz contas. A régua mede e o dicionário explica palavras."
   },
   {
     enunciado: "Ana fez 41 brigadeiros e 3 dúzias de beijinhos (36 beijinhos). Quantos docinhos ao todo?",
     opcoes: ["67", "87", "77"],
-    correta: 2
+    correta: 2,
+    explica: "Some 41 + 36. Unidades: 1 + 6 = 7. Dezenas: 4 + 3 = 7. Dá 77."
   }
 ];
 
@@ -214,7 +222,7 @@ var perguntas = embaralhar(todasPerguntas).map(function(q) {
   var ordem = embaralhar([0, 1, 2]);
   var novasOpcoes = ordem.map(function(i) { return q.opcoes[i]; });
   var novaCorreta = ordem.indexOf(q.correta);
-  return { enunciado: q.enunciado, opcoes: novasOpcoes, correta: novaCorreta };
+  return { enunciado: q.enunciado, opcoes: novasOpcoes, correta: novaCorreta, explica: q.explica };
 });
 
 var indice = 0;
@@ -285,7 +293,7 @@ function responder(idx) {
     botoes[q.correta].classList.add('correta');
     playSound('wrong');
     fb.className = 'feedback-box err';
-    fb.textContent = '❌ Ops! A resposta certa é: ' + q.opcoes[q.correta];
+    fb.textContent = '❌ Ops! A resposta certa é: ' + q.opcoes[q.correta] + '. ' + q.explica;
   }
   fb.style.display = 'block';
   document.getElementById('btn-proxima').style.display = 'block';

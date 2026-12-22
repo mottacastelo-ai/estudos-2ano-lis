@@ -240,42 +240,50 @@ var todasPerguntas = [
   {
     texto: "O que é um PAR?",
     opcoes: ["Dois elementos juntos", "Três elementos juntos", "Um elemento sozinho"],
-    correta: 0
+    correta: 0,
+    explica: "Par quer dizer dois elementos juntos, como um par de meias."
   },
   {
     texto: "Qual número é PAR?",
     opcoes: ["7", "3", "8"],
-    correta: 2
+    correta: 2,
+    explica: "Com 8 formamos 4 pares e não sobra nenhum. Por isso 8 é par."
   },
   {
     texto: "Qual número é ÍMPAR?",
     opcoes: ["4", "5", "6"],
-    correta: 1
+    correta: 1,
+    explica: "Com 5 formamos 2 pares e sobra 1. Por isso 5 é ímpar."
   },
   {
     texto: "Os números pares terminam em:",
     opcoes: ["1, 3, 5, 7, 9", "0, 2, 4, 6, 8", "2, 4, 6, 8, 1"],
-    correta: 1
+    correta: 1,
+    explica: "Números que terminam em 0, 2, 4, 6 ou 8 formam pares sem sobrar."
   },
   {
     texto: "Os números ímpares terminam em:",
     opcoes: ["0, 2, 4, 6, 8", "1, 3, 5, 7, 9", "5, 6, 7, 8, 9"],
-    correta: 1
+    correta: 1,
+    explica: "Números que terminam em 1, 3, 5, 7 ou 9 formam pares e sobra 1."
   },
   {
     texto: "Como se escreve a dezena exata 30?",
     opcoes: ["Vinte", "Quarenta", "Trinta"],
-    correta: 2
+    correta: 2,
+    explica: "30 são 3 dezenas. Conte de 10 em 10: dez, vinte, trinta."
   },
   {
     texto: "Qual dezena exata vem depois de 50?",
     opcoes: ["40", "60", "70"],
-    correta: 1
+    correta: 1,
+    explica: "As dezenas exatas aumentam de 10 em 10: 50 + 10 = 60."
   },
   {
     texto: "Quanto é 30 + 20?",
     opcoes: ["40", "60", "50"],
-    correta: 2
+    correta: 2,
+    explica: "3 dezenas mais 2 dezenas são 5 dezenas. Isso é 50."
   }
 ];
 
@@ -323,7 +331,7 @@ function iniciarQuiz() {
     var shuffled = embaralhar(indices);
     var novasOpcoes = shuffled.map(function(i) { return p.opcoes[i]; });
     var novaCorreta = shuffled.indexOf(p.correta);
-    return { texto: p.texto, opcoes: novasOpcoes, correta: novaCorreta };
+    return { texto: p.texto, opcoes: novasOpcoes, correta: novaCorreta, explica: p.explica };
   });
   indiceAtual = 0;
   acertos = 0;
@@ -369,7 +377,7 @@ function responder(idx) {
   if (!acertou) btns[p.correta].className = 'option-btn correct';
 
   var fb = document.getElementById('feedbackMsg');
-  fb.textContent = acertou ? '✅ Muito bem! Resposta certa!' : '❌ Ops! A resposta certa está marcada em verde.';
+  fb.textContent = acertou ? '✅ Muito bem! Resposta certa!' : '❌ Ops! A resposta certa está marcada em verde. ' + p.explica;
   fb.className = 'feedback-msg show ' + (acertou ? 'ok' : 'nok');
 
   document.getElementById('btnNext').className = 'btn-next show';

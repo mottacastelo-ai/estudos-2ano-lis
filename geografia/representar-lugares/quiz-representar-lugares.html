@@ -413,12 +413,14 @@
     {
       text: "Quando olhamos um objeto DE CIMA PARA BAIXO, essa visão se chama:",
       options: ["Visão frontal", "Visão vertical", "Visão oblíqua"],
-      correct: 1
+      correct: 1,
+      explica: "Na visão vertical, olhamos de cima para baixo, como um drone vendo a rua."
     },
     {
       text: "Qual visão você usa quando olha alguém DE FRENTE?",
       options: ["Visão vertical", "Visão oblíqua", "Visão frontal"],
-      correct: 2
+      correct: 2,
+      explica: "Na visão frontal, olhamos de frente, como quem olha para uma porta."
     },
     {
       text: "A visão oblíqua é quando vemos um objeto:",
@@ -427,12 +429,14 @@
         "De cima e de lado ao mesmo tempo",
         "Só de frente"
       ],
-      correct: 1
+      correct: 1,
+      explica: "Na visão oblíqua, vemos a parte de cima e também o lado do objeto."
     },
     {
       text: "A PLANTA CARTOGRÁFICA de uma sala de aula é feita usando qual visão?",
       options: ["Visão vertical", "Visão frontal", "Visão oblíqua"],
-      correct: 0
+      correct: 0,
+      explica: "A planta mostra a sala vista de cima. Essa é a visão vertical."
     },
     {
       text: "Qual é a diferença entre a planta cartográfica e a maquete?",
@@ -441,7 +445,8 @@
         "São a mesma coisa",
         "A planta é plana e a maquete é 3D"
       ],
-      correct: 2
+      correct: 2,
+      explica: "A planta é um desenho plano. A maquete tem altura, por isso é 3D."
     },
     {
       text: "Um PONTO DE REFERÊNCIA é:",
@@ -450,12 +455,14 @@
         "O nome de uma rua qualquer",
         "Apenas um monumento famoso"
       ],
-      correct: 0
+      correct: 0,
+      explica: "O ponto de referência é conhecido e fica fixo. Por isso ajuda a localizar."
     },
     {
       text: "Na sala de aula, se a mesa da professora é o ponto de referência, e a carteira de Carolina fica DO LADO ESQUERDO da mesa, dizemos que Carolina está:",
       options: ["À frente", "Atrás", "À esquerda"],
-      correct: 2
+      correct: 2,
+      explica: "A carteira fica do lado esquerdo da mesa. Então Carolina está à esquerda."
     },
     {
       text: "A maquete da sala de aula é uma representação:",
@@ -464,7 +471,8 @@
         "Tridimensional (3D) do espaço",
         "Feita com visão frontal"
       ],
-      correct: 1
+      correct: 1,
+      explica: "A maquete não é plana: ela tem altura. Por isso é tridimensional (3D)."
     }
   ];
 
@@ -504,9 +512,22 @@
   }
 
   // ── Render question ────────────────────────────────────────
+  // Embaralha as alternativas e atualiza o índice da correta
+  function embaralharAlternativas(q, campoOpcoes, campoCorreta) {
+    var originais = q[campoOpcoes];
+    var ordem = originais.map(function(_, i) { return i; });
+    for (var i = ordem.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp;
+    }
+    q[campoOpcoes] = ordem.map(function(k) { return originais[k]; });
+    q[campoCorreta] = ordem.indexOf(q[campoCorreta]);
+  }
+
   function renderQuestion() {
     answered = false;
     const q = questions[currentIndex];
+    embaralharAlternativas(q, 'options', 'correct');
 
     // Progress
     const progressPct = (currentIndex / questions.length) * 100;
@@ -565,7 +586,7 @@
       fb.className = 'feedback-banner correct show';
       playSound('correct');
     } else {
-      fb.textContent = `❌ Incorreto! A resposta certa era: ${letters[q.correct]}) ${q.options[q.correct]}`;
+      fb.textContent = `❌ Incorreto! A resposta certa era: ${letters[q.correct]}) ${q.options[q.correct]}. ${q.explica}`;
       fb.className = 'feedback-banner wrong show';
       playSound('wrong');
     }

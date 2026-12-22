@@ -339,49 +339,57 @@ const questions = [
     text: "Por que o trem antigo ficou conhecido como Maria-Fumaça?",
     options: ["Por causa da fumaça do carvão queimado", "Por causa da cor cinza da fumaça", "Por causa do apito muito alto"],
     correctText: "Por causa da fumaça do carvão queimado",
-    feedback: "Isso mesmo! O trem soltava fumaça ao queimar carvão ou lenha — por isso o apelido Maria-Fumaça! 🚂"
+    elogio: "Isso mesmo!",
+    feedback: "O trem soltava fumaça ao queimar carvão ou lenha — por isso o apelido Maria-Fumaça! 🚂"
   },
   {
     text: "No relato de Zélia Gattai, os vagões do trem eram divididos em:",
     options: ["Vagão de primeira classe e de segunda classe", "Vagão do maquinista e dos passageiros", "Vagão de carga e vagão de malas"],
     correctText: "Vagão de primeira classe e de segunda classe",
-    feedback: "Isso! Havia o vagão de primeira classe e o vagão de segunda classe no trem antigo. 🎫"
+    elogio: "Isso!",
+    feedback: "Havia o vagão de primeira classe e o vagão de segunda classe no trem antigo. 🎫"
   },
   {
     text: "Segundo Machado de Assis, no bonde era falta de educação:",
     options: ["Roçar as ventas do vizinho com o jornal", "Cumprimentar o cobrador do bonde", "Sentar perto da janela do bonde"],
     correctText: "Roçar as ventas do vizinho com o jornal",
-    feedback: "Exato! Machado de Assis dizia que não se deve roçar as ventas do vizinho ao ler o jornal no bonde. 🔔"
+    elogio: "Exato!",
+    feedback: "Machado de Assis dizia que não se deve roçar as ventas do vizinho ao ler o jornal no bonde. 🔔"
   },
   {
     text: "Há quanto tempo os bondes circulam nas cidades brasileiras?",
     options: ["Cerca de 150 anos", "Cerca de 10 anos", "Cerca de 500 anos"],
     correctText: "Cerca de 150 anos",
-    feedback: "Muito bem! Os bondes circulam nas cidades há cerca de 150 anos. 🚋"
+    elogio: "Muito bem!",
+    feedback: "Os bondes circulam nas cidades há cerca de 150 anos. 🚋"
   },
   {
     text: "Onde ainda é possível andar de bonde turístico hoje?",
     options: ["No Rio de Janeiro e em Santos", "Em Brasília e em Manaus", "No Recife e em Belém"],
     correctText: "No Rio de Janeiro e em Santos",
-    feedback: "Isso aí! Hoje o bonde turístico ainda circula no Rio de Janeiro e em Santos. 🚋"
+    elogio: "Isso aí!",
+    feedback: "Hoje o bonde turístico ainda circula no Rio de Janeiro e em Santos. 🚋"
   },
   {
     text: "Em que ano os ônibus começaram a circular no Brasil?",
     options: ["1908", "1954", "2016"],
     correctText: "1908",
-    feedback: "Correto! Os ônibus começaram a circular no Brasil em 1908. 🚌"
+    elogio: "Correto!",
+    feedback: "Os ônibus começaram a circular no Brasil em 1908. 🚌"
   },
   {
     text: "A notícia de 1954 e a charge de 2016 mostram os ônibus:",
     options: ["Superlotados de passageiros", "Sempre vazios e silenciosos", "Pintados de cores diferentes"],
     correctText: "Superlotados de passageiros",
-    feedback: "Isso mesmo! As duas fontes mostram ônibus superlotados — o mesmo problema em épocas diferentes. 🚌"
+    elogio: "Isso mesmo!",
+    feedback: "As duas fontes mostram ônibus superlotados — o mesmo problema em épocas diferentes. 🚌"
   },
   {
     text: "Por que um poema pode ser uma fonte histórica?",
     options: ["Porque também guarda memórias do passado", "Porque sempre fala só de amor", "Porque é escrito em letra bonita"],
     correctText: "Porque também guarda memórias do passado",
-    feedback: "Muito bem! Um poema também guarda memórias e informações do passado, como o de Roseana Murray. 📜"
+    elogio: "Muito bem!",
+    feedback: "Um poema também guarda memórias e informações do passado, como o de Roseana Murray. 📜"
   }
 ];
 
@@ -476,7 +484,7 @@ function selectAnswer(index, isCorrect, shuffled) {
     document.getElementById('feedback-icon').textContent = '❌';
   }
 
-  document.getElementById('feedback-text').textContent = q.feedback;
+  document.getElementById('feedback-text').textContent = isCorrect ? q.elogio + ' ' + q.feedback : q.feedback;
 
   const btnNext = document.getElementById('btn-next');
   btnNext.style.display = 'block';

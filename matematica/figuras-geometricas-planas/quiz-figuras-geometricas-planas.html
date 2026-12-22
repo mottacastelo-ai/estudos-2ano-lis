@@ -158,42 +158,50 @@ var todasPerguntas = [
   {
     enunciado: "A caixa de chocolate tem faces em forma de retângulos e triângulos. Quantos lados tem um retângulo?",
     opcoes: ["3 lados", "4 lados", "5 lados"],
-    correta: 1
+    correta: 1,
+    explica: "Conte os lados do retângulo: em cima, embaixo e um de cada lado. São 4."
   },
   {
     enunciado: "O dado de cartolina tem faces quadradas. Quantos vértices tem um quadrado?",
     opcoes: ["3 vértices", "6 vértices", "4 vértices"],
-    correta: 2
+    correta: 2,
+    explica: "Vértices são os cantos da figura. O quadrado tem 4 cantos."
   },
   {
     enunciado: "Quantos lados tem um triângulo?",
     opcoes: ["3 lados", "4 lados", "5 lados"],
-    correta: 0
+    correta: 0,
+    explica: "O começo do nome ajuda: “tri” quer dizer três. São 3 lados."
   },
   {
     enunciado: "A tampa da caixa de bolo redonda tem o formato de um:",
     opcoes: ["quadrado", "círculo", "triângulo"],
-    correta: 1
+    correta: 1,
+    explica: "A tampa é redonda, sem lados retos e sem vértices. Ela é um círculo."
   },
   {
     enunciado: "Ao contornar as faces do cubo numa folha, aparece uma figura plana com 4 lados iguais. Essa figura é o:",
     opcoes: ["triângulo", "círculo", "quadrado"],
-    correta: 2
+    correta: 2,
+    explica: "O quadrado tem 4 lados do mesmo tamanho. O triângulo só tem 3 lados."
   },
   {
     enunciado: "O cubo, o paralelepípedo e a pirâmide são exemplos de figuras:",
     opcoes: ["figuras não planas", "figuras planas", "figuras redondas"],
-    correta: 0
+    correta: 0,
+    explica: "Elas têm espessura. Não são planas como um desenho no papel."
   },
   {
     enunciado: "Ao dobrar uma folha de papel para fazer uma dobradura, podem aparecer 1 retângulo e 2:",
     opcoes: ["círculos", "triângulos", "quadrados"],
-    correta: 1
+    correta: 1,
+    explica: "Essas duas partes têm 3 lados e 3 vértices. São triângulos."
   },
   {
     enunciado: "Unir dois triângulos, lado a lado, pode formar um:",
     opcoes: ["círculo", "quadrado", "triângulo maior"],
-    correta: 1
+    correta: 1,
+    explica: "Um quadrado dobrado na diagonal forma dois triângulos. Juntos, eles formam o quadrado."
   }
 ];
 
@@ -211,7 +219,7 @@ var perguntas = embaralhar(todasPerguntas).map(function(q) {
   var ordem = embaralhar(opcIndexes);
   var novasOpcoes = ordem.map(function(i) { return q.opcoes[i]; });
   var novaCorreta = ordem.indexOf(q.correta);
-  return { enunciado: q.enunciado, opcoes: novasOpcoes, correta: novaCorreta };
+  return { enunciado: q.enunciado, opcoes: novasOpcoes, correta: novaCorreta, explica: q.explica };
 });
 
 var indice = 0;
@@ -282,7 +290,7 @@ function responder(idx) {
     botoes[q.correta].classList.add('correta');
     playSound('wrong');
     fb.className = 'feedback-box err';
-    fb.textContent = '❌ Ops! A resposta certa é: ' + q.opcoes[q.correta];
+    fb.textContent = '❌ Ops! A resposta certa é: ' + q.opcoes[q.correta] + '. ' + q.explica;
   }
   fb.style.display = 'block';
   document.getElementById('btn-proxima').style.display = 'block';

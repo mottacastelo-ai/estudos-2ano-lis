@@ -81,14 +81,14 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); min-height: 100
 </div>
 <script>
 const questions = [
-  { text: "O que é desmatamento?", options: ["Plantar muitas árvores 🌳","Derrubar e destruir florestas 🪓","Regar as plantas 💧"], correct: 1, feedback: "Correto! Desmatamento é a derrubada de árvores e destruição de florestas — um problema ambiental sério." },
-  { text: "Qual ação AJUDA o meio ambiente?", options: ["Jogar lixo no rio 🚮","Deixar a torneira aberta ⛲","Plantar árvores 🌱"], correct: 2, feedback: "Isso! Plantar árvores ajuda o meio ambiente. As outras opções prejudicam a natureza." },
-  { text: "Por que os seres vivos precisam do ambiente?", options: ["Para brincar 🎮","Para retirar recursos e sobreviver 🌿","Não precisam do ambiente ❌"], correct: 1, feedback: "Perfeito! Os seres vivos dependem do ambiente para obter alimento, água, abrigo e tudo que precisam." },
-  { text: "O que a turma da Lis criou para defender o meio ambiente?", options: ["Um robô destruidor 🤖","Um super-herói ambiental 🦸","Uma nave espacial 🚀"], correct: 1, feedback: "Isso mesmo! A turma criou personagens super-heróis que defendem o meio ambiente!" },
-  { text: "O que acontece com os animais quando suas florestas são destruídas?", options: ["Ficam mais felizes 😊","Perdem seu lar e podem morrer 😢","Voam para a Lua 🌙"], correct: 1, feedback: "Verdade triste, mas importante! Quando as florestas somem, os animais perdem onde morar e o que comer." },
-  { text: "Qual desses problemas afeta o meio ambiente?", options: ["Tomar banho 🚿","Desmatamento e queimadas 🔥","Comer frutas 🍎"], correct: 1, feedback: "Correto! Desmatamento e queimadas são grandes problemas ambientais que a turma pesquisou." },
-  { text: "O que podemos fazer em casa para cuidar do ambiente?", options: ["Desperdiçar água 💧","Economizar energia e não jogar lixo no chão ♻️","Deixar a luz acesa sempre 💡"], correct: 1, feedback: "Muito bem! Pequenas ações em casa fazem grande diferença para o meio ambiente." },
-  { text: "Por que é importante preservar o ambiente?", options: ["Para que os seres vivos possam sobreviver 🌎","Porque é legal destruir 💥","O ambiente não tem importância ❓"], correct: 0, feedback: "Exato! Preservar o ambiente garante que todos os seres vivos — incluindo nós — possam viver bem!" }
+  { text: "O que é desmatamento?", options: ["Plantar muitas árvores 🌳","Derrubar e destruir florestas 🪓","Regar as plantas 💧"], correct: 1, elogio: "Correto!", feedback: "Desmatamento é a derrubada de árvores e destruição de florestas — um problema ambiental sério." },
+  { text: "Qual ação AJUDA o meio ambiente?", options: ["Jogar lixo no rio 🚮","Deixar a torneira aberta ⛲","Plantar árvores 🌱"], correct: 2, elogio: "Isso!", feedback: "Plantar árvores ajuda o meio ambiente. As outras opções prejudicam a natureza." },
+  { text: "Por que os seres vivos precisam do ambiente?", options: ["Para brincar 🎮","Para retirar recursos e sobreviver 🌿","Não precisam do ambiente ❌"], correct: 1, elogio: "Perfeito!", feedback: "Os seres vivos dependem do ambiente para obter alimento, água, abrigo e tudo que precisam." },
+  { text: "O que a turma da Lis criou para defender o meio ambiente?", options: ["Um robô destruidor 🤖","Um super-herói ambiental 🦸","Uma nave espacial 🚀"], correct: 1, elogio: "Isso mesmo!", feedback: "A turma criou personagens super-heróis que defendem o meio ambiente!" },
+  { text: "O que acontece com os animais quando suas florestas são destruídas?", options: ["Ficam mais felizes 😊","Perdem seu lar e podem morrer 😢","Voam para a Lua 🌙"], correct: 1, elogio: "Verdade triste, mas importante!", feedback: "Quando as florestas somem, os animais perdem onde morar e o que comer." },
+  { text: "Qual desses problemas afeta o meio ambiente?", options: ["Tomar banho 🚿","Desmatamento e queimadas 🔥","Comer frutas 🍎"], correct: 1, elogio: "Correto!", feedback: "Desmatamento e queimadas são grandes problemas ambientais que a turma pesquisou." },
+  { text: "O que podemos fazer em casa para cuidar do ambiente?", options: ["Desperdiçar água 💧","Economizar energia e não jogar lixo no chão ♻️","Deixar a luz acesa sempre 💡"], correct: 1, elogio: "Muito bem!", feedback: "Pequenas ações em casa fazem grande diferença para o meio ambiente." },
+  { text: "Por que é importante preservar o ambiente?", options: ["Para que os seres vivos possam sobreviver 🌎","Porque é legal destruir 💥","O ambiente não tem importância ❓"], correct: 0, elogio: "Exato!", feedback: "Preservar o ambiente garante que todos os seres vivos — incluindo nós — possam viver bem!" }
 ];
 let current = 0, score = 0, answered = false;
 function playSound(type) {
@@ -105,8 +105,21 @@ function playSound(type) {
     o.start(); o.stop(ctx.currentTime+0.4);
   }
 }
+// Embaralha as alternativas e atualiza o índice da correta
+function embaralharAlternativas(q, campoOpcoes, campoCorreta) {
+  var originais = q[campoOpcoes];
+  var ordem = originais.map(function(_, i) { return i; });
+  for (var i = ordem.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp;
+  }
+  q[campoOpcoes] = ordem.map(function(k) { return originais[k]; });
+  q[campoCorreta] = ordem.indexOf(q[campoCorreta]);
+}
+
 function renderQuestion() {
   const q = questions[current];
+  embaralharAlternativas(q, 'options', 'correct');
   document.getElementById('q-num').textContent = 'Pergunta ' + (current+1);
   document.getElementById('q-text').textContent = q.text;
   document.getElementById('prog-label').textContent = 'Pergunta ' + (current+1) + ' de 8';
@@ -127,7 +140,7 @@ function selectOption(idx) {
   const fb = document.getElementById('feedback');
   if (idx === q.correct) {
     btns[idx].classList.add('correct'); score++;
-    playSound('correct'); fb.textContent = '✅ ' + q.feedback; fb.className = 'feedback-box correct-fb show';
+    playSound('correct'); fb.textContent = '✅ ' + q.elogio + ' ' + q.feedback; fb.className = 'feedback-box correct-fb show';
   } else {
     btns[idx].classList.add('wrong'); btns[q.correct].classList.add('correct');
     playSound('wrong'); fb.textContent = '❌ ' + q.feedback; fb.className = 'feedback-box wrong-fb show';

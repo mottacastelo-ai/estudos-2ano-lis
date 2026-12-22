@@ -122,42 +122,50 @@ const questions = [
   {
     q: "O que é um álbum de fotografia de família? 📔",
     opts: ["Um caderno de desenhos da escola", "Uma caixa de brinquedos antigos", "Um conjunto de fotos que guarda a história da família"],
-    ans: 2
+    ans: 2,
+    explica: "O álbum reúne fotos que contam a história da família."
   },
   {
     q: "O que é uma fotografia POSADA? 🎬",
     opts: ["Uma foto tirada correndo, sem ninguém perceber", "Uma foto planejada, com poses combinadas antes de tirar", "Uma foto tirada apenas de paisagens vazias"],
-    ans: 1
+    ans: 1,
+    explica: "Na foto posada, as pessoas combinam a pose antes de tirar."
   },
   {
     q: "O que é uma fotografia de IMPROVISO? ⚡",
     opts: ["Uma foto que só pode ser em preto e branco", "Uma foto tirada em estúdio com poses ensaiadas", "Uma foto tirada de repente, sem combinar antes"],
-    ans: 2
+    ans: 2,
+    explica: "Improviso é de repente: a foto é tirada de surpresa, sem combinar."
   },
   {
     q: "Por que a fotografia é considerada uma fonte histórica? 🕰️",
     opts: ["Porque é um registro que guarda a memória de um momento", "Porque sempre mostra números e datas exatas", "Porque só pode ser vista em museus"],
-    ans: 0
+    ans: 0,
+    explica: "A foto registra um momento do passado. Por isso é uma fonte histórica."
   },
   {
     q: "O que significa a expressão 'roupa de domingo'? 👔",
     opts: ["Roupa que só pode ser usada aos domingos de manhã", "Roupa usada apenas para dormir", "Roupa de melhor qualidade usada em ocasiões festivas"],
-    ans: 2
+    ans: 2,
+    explica: "É a melhor roupa, guardada para festas e ocasiões especiais."
   },
   {
     q: "Além da fotografia, quais também são exemplos de fontes históricas? 🎨",
     opts: ["Apenas números de telefone antigos", "Pinturas e canções", "Somente objetos de plástico modernos"],
-    ans: 1
+    ans: 1,
+    explica: "Pinturas e canções também guardam memórias do passado, como as fotografias."
   },
   {
     q: "Por que é importante preservar fotografias antigas? 🗄️",
     opts: ["Porque são sempre mais bonitas que fotos novas", "Porque ajudam a guardar a história da família", "Porque não podem ser guardadas de outro jeito"],
-    ans: 1
+    ans: 1,
+    explica: "As fotos antigas mostram como a família era. Elas guardam essa história."
   },
   {
     q: "Qual é a diferença principal entre foto posada e foto de improviso? 🤔",
     opts: ["A cor da roupa das pessoas na foto", "O tamanho do álbum onde ela fica guardada", "Se houve ou não combinação de pose antes da foto"],
-    ans: 2
+    ans: 2,
+    explica: "A foto posada é combinada antes. A de improviso é tirada de surpresa."
   }
 ];
 
@@ -165,8 +173,21 @@ let current = 0;
 let score = 0;
 let answered = false;
 
+// Embaralha as alternativas e atualiza o índice da correta
+function embaralharAlternativas(q, campoOpcoes, campoCorreta) {
+  var originais = q[campoOpcoes];
+  var ordem = originais.map(function(_, i) { return i; });
+  for (var i = ordem.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp;
+  }
+  q[campoOpcoes] = ordem.map(function(k) { return originais[k]; });
+  q[campoCorreta] = ordem.indexOf(q[campoCorreta]);
+}
+
 function loadQuestion() {
   const q = questions[current];
+  embaralharAlternativas(q, 'opts', 'ans');
   document.getElementById('q-num').textContent = `Pergunta ${current + 1}`;
   document.getElementById('question-text').textContent = q.q;
   document.getElementById('prog-label').textContent = `Pergunta ${current + 1} de ${questions.length}`;
@@ -201,7 +222,7 @@ function selectAnswer(idx) {
     fb.className = 'feedback show ok';
     playSound('correct');
   } else {
-    fb.textContent = '❌ Não foi dessa vez! Veja a resposta certa em verde.';
+    fb.textContent = '❌ Não foi dessa vez! Veja a resposta certa em verde. ' + q.explica;
     fb.className = 'feedback show no';
     playSound('wrong');
   }

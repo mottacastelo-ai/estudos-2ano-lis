@@ -110,42 +110,50 @@ const questions = [
   {
     q: "O que é uma fonte histórica VISUAL? 👁️",
     opts: ["Uma fotografia de um lugar antigo", "Um depoimento de um morador", "Uma música popular"],
-    ans: 0
+    ans: 0,
+    explica: "Visual é o que vemos. A fotografia mostra como o lugar era."
   },
   {
     q: "O que é uma fonte histórica ORAL? 🗣️",
     opts: ["Uma pintura famosa de um museu", "O relato de uma pessoa que viveu num lugar", "Um mapa antigo da cidade"],
-    ans: 1
+    ans: 1,
+    explica: "Oral é o que é falado. A pessoa conta o que viveu no lugar."
   },
   {
     q: "Como era o calçamento da Avenida Paulista, segundo o depoimento do Senhor Ariosto? 🛤️",
     opts: ["Asfalto liso e moderno", "Lajotas coloridas", "Paralelepípedos"],
-    ans: 2
+    ans: 2,
+    explica: "O Senhor Ariosto contou que a avenida tinha paralelepípedos, que são blocos de pedra."
   },
   {
     q: "O que significa a palavra IMPREGNADO? 💬",
     opts: ["Cheio, repleto", "Vazio, limpo", "Pequeno, estreito"],
-    ans: 0
+    ans: 0,
+    explica: "Impregnado quer dizer cheio. Um lugar impregnado de memórias está cheio de memórias."
   },
   {
     q: "O que é pé-direito de uma construção? 🏠",
     opts: ["A porta principal da casa", "A altura entre o piso e o teto", "O tipo de calçamento da rua"],
-    ans: 1
+    ans: 1,
+    explica: "Pé-direito é a medida do piso até o teto da construção."
   },
   {
     q: "A Rua das Calçadas fica em qual cidade? 🏙️",
     opts: ["São Paulo", "Salvador", "Recife"],
-    ans: 2
+    ans: 2,
+    explica: "A Rua das Calçadas fica no Recife, em Pernambuco."
   },
   {
     q: "Quais são os três tipos de calçamento estudados? 🪨",
     opts: ["Areia, cimento e pedra", "Asfalto, lajotas e paralelepípedos", "Terra, barro e mármore"],
-    ans: 1
+    ans: 1,
+    explica: "Asfalto, lajotas e paralelepípedos são usados para cobrir o chão das ruas."
   },
   {
     q: "Por que guardamos fotografias de lugares antigos? 📷",
     opts: ["Para decorar a parede de casa", "Para lembrar como os lugares eram no passado", "Para vender em lojas de arte"],
-    ans: 1
+    ans: 1,
+    explica: "As fotos mostram como os lugares eram e guardam essa memória."
   }
 ];
 
@@ -153,8 +161,21 @@ let current = 0;
 let score = 0;
 let answered = false;
 
+// Embaralha as alternativas e atualiza o índice da correta
+function embaralharAlternativas(q, campoOpcoes, campoCorreta) {
+  var originais = q[campoOpcoes];
+  var ordem = originais.map(function(_, i) { return i; });
+  for (var i = ordem.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp;
+  }
+  q[campoOpcoes] = ordem.map(function(k) { return originais[k]; });
+  q[campoCorreta] = ordem.indexOf(q[campoCorreta]);
+}
+
 function loadQuestion() {
   const q = questions[current];
+  embaralharAlternativas(q, 'opts', 'ans');
   document.getElementById('q-num').textContent = `Pergunta ${current + 1}`;
   document.getElementById('question-text').textContent = q.q;
   document.getElementById('prog-label').textContent = `Pergunta ${current + 1} de ${questions.length}`;
@@ -189,7 +210,7 @@ function selectAnswer(idx) {
     fb.className = 'feedback show ok';
     playSound('correct');
   } else {
-    fb.textContent = '❌ Não foi dessa vez! Veja a resposta certa em verde.';
+    fb.textContent = '❌ Não foi dessa vez! Veja a resposta certa em verde. ' + q.explica;
     fb.className = 'feedback show no';
     playSound('wrong');
   }

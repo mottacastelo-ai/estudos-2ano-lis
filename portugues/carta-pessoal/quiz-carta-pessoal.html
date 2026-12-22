@@ -339,61 +339,71 @@ const questions = [
     text: "Quem escreveu a primeira carta enviada do Brasil ao rei de Portugal?",
     options: ["Pero Vaz de Caminha", "Eva Furnari", "Beatrix Potter"],
     correctText: "Pero Vaz de Caminha",
-    feedback: "Isso mesmo! Pero Vaz de Caminha escreveu essa carta há mais de quinhentos anos. ⛵"
+    elogio: "Isso mesmo!",
+    feedback: "Pero Vaz de Caminha escreveu essa carta há mais de quinhentos anos. ⛵"
   },
   {
     text: "Numa carta, como se chama a pessoa que ESCREVE?",
     options: ["Remetente", "Destinatário", "Carteiro"],
     correctText: "Remetente",
-    feedback: "Exato! Remetente é quem escreve a carta. ✍️"
+    elogio: "Exato!",
+    feedback: "Remetente é quem escreve a carta. ✍️"
   },
   {
     text: "E como se chama a pessoa que vai RECEBER a carta?",
     options: ["Destinatário", "Remetente", "Personagem"],
     correctText: "Destinatário",
-    feedback: "Muito bem! Destinatário é quem vai receber a carta. 📬"
+    elogio: "Muito bem!",
+    feedback: "Destinatário é quem vai receber a carta. 📬"
   },
   {
     text: "A carta de Charlô começa com \"Rapidópolis, 23 de maio\". Essas informações são:",
     options: ["O local e a data", "A saudação inicial", "A assinatura"],
     correctText: "O local e a data",
-    feedback: "Isso! Primeiro vem o local onde a pessoa está e depois a data. 📅"
+    elogio: "Isso!",
+    feedback: "Primeiro vem o local onde a pessoa está e depois a data. 📅"
   },
   {
     text: "O que aparece no FINAL de uma carta pessoal?",
     options: ["A saudação final e a assinatura", "O local e a data", "A saudação inicial"],
     correctText: "A saudação final e a assinatura",
-    feedback: "Certinho! No fim vem a despedida e a assinatura de quem escreveu. 🖊️"
+    elogio: "Certinho!",
+    feedback: "No fim vem a despedida e a assinatura de quem escreveu. 🖊️"
   },
   {
     text: "O espaço em branco entre a margem esquerda e o início da frase mostra:",
     options: ["O início de um parágrafo", "O fim da carta", "O nome do destinatário"],
     correctText: "O início de um parágrafo",
-    feedback: "Muito bem! Cada assunto novo começa num parágrafo novo. 📄"
+    elogio: "Muito bem!",
+    feedback: "Esse espaço mostra o início de um parágrafo. Cada assunto novo começa num parágrafo novo. 📄"
   },
   {
     text: "As notícias publicadas em sites geralmente são escritas com:",
     options: ["Letra de imprensa", "Letra cursiva", "Só com emojis"],
     correctText: "Letra de imprensa",
-    feedback: "Isso aí! Letra de imprensa é a mesma que aparece no teclado do computador. 💻"
+    elogio: "Isso aí!",
+    feedback: "Os sites usam letra de imprensa, a mesma que aparece no teclado do computador. 💻"
   },
   {
     text: "Na maior parte do Brasil, no FINAL da sílaba a letra L soa como:",
     options: ["A letra U", "A letra I", "A letra R"],
     correctText: "A letra U",
-    feedback: "Correto! Por isso falamos \"sau\" quando lemos SAL. 🧂"
+    elogio: "Correto!",
+    feedback: "No final da sílaba, o L soa como U. Por isso falamos \"sau\" quando lemos SAL. 🧂"
   },
   {
     text: "Na FRENTE do envelope escrevemos o nome e o endereço de quem?",
     options: ["Do destinatário", "Do remetente", "Do carteiro"],
     correctText: "Do destinatário",
-    feedback: "Isso mesmo! Na frente vai o destinatário e o selo. No verso vai o remetente. ✉️"
+    elogio: "Isso mesmo!",
+    feedback: "Na frente vai o destinatário e o selo. No verso vai o remetente. ✉️"
   },
   {
     text: "Numa mensagem instantânea pelo celular, os textos dos balões costumam ser:",
     options: ["Curtos", "Bem longos", "Escritos em letra cursiva"],
     correctText: "Curtos",
-    feedback: "Muito bem! Mensagens curtas deixam a conversa mais rápida. 📱"
+    elogio: "Muito bem!",
+    feedback: "Mensagens curtas deixam a conversa mais rápida. 📱"
   }
 ];
 
@@ -488,7 +498,7 @@ function selectAnswer(index, isCorrect, shuffled) {
     document.getElementById('feedback-icon').textContent = '❌';
   }
 
-  document.getElementById('feedback-text').textContent = q.feedback;
+  document.getElementById('feedback-text').textContent = isCorrect ? q.elogio + ' ' + q.feedback : q.feedback;
 
   const btnNext = document.getElementById('btn-next');
   btnNext.style.display = 'block';

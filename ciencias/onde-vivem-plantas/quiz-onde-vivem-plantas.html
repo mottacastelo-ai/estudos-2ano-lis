@@ -81,14 +81,14 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); min-height: 100
 </div>
 <script>
 const questions = [
-  { text: "Que tipo de planta é o aguapé?", options: ["Planta terrestre 🌳","Planta aquática 💧","Planta do semiárido 🌵"], correct: 1, feedback: "Correto! O aguapé é uma planta aquática — vive na água com caules e folhas que flutuam!" },
-  { text: "Para que servem os espinhos do cacto (mandacaru)?", options: ["Para se defender de animais 🐾","Para diminuir a perda de água 💧","Para capturar insetos 🐛"], correct: 1, feedback: "Isso! Os espinhos do cacto ajudam a diminuir a perda de água — perfeito para o ambiente semiárido!" },
-  { text: "Como as plantas terrestres se fixam no solo?", options: ["Com os espinhos 🌵","Com as folhas 🍃","Com as raízes 🌱"], correct: 2, feedback: "Perfeito! As raízes fixam as plantas terrestres no solo e absorvem água e nutrientes." },
-  { text: "O cacto vive em ambientes com muita ou pouca água?", options: ["Muita água 🌊","Pouca água 🏜️","Água salgada 🧂"], correct: 1, feedback: "Correto! O cacto é adaptado ao semiárido, onde chove muito pouco. Por isso guarda água no caule!" },
-  { text: "A laranjeira é uma planta aquática ou terrestre?", options: ["Aquática 💧","Terrestre 🌳","Aquática e terrestre 🌿"], correct: 1, feedback: "Isso! A laranjeira é terrestre — cresce no solo com raízes fixas, em ambientes úmidos." },
-  { text: "O que as folhas do aguapé ajudam a fazer?", options: ["Absorver luz do sol ☀️","Flutuar na água 🌊","Guardar água 💧"], correct: 1, feedback: "Correto! As folhas e os caules do aguapé são adaptados para flutuar na superfície da água." },
-  { text: "Em que ambiente vive o aguapé?", options: ["No deserto 🏜️","Na água — rios, lagos e lagoas 🌊","Na montanha ⛰️"], correct: 1, feedback: "Muito bem! O aguapé é uma planta aquática que vive em rios, lagos e lagoas." },
-  { text: "Por que é importante preservar o ambiente onde as plantas vivem?", options: ["Para que continuem bonitas 🌸","Para que possam sobreviver e os animais também 🌿","Porque as plantas não precisam do ambiente ❌"], correct: 1, feedback: "Perfeito! As plantas precisam do seu ambiente específico para sobreviver — e com elas, os animais e nós também!" }
+  { text: "Que tipo de planta é o aguapé?", options: ["Planta terrestre 🌳","Planta aquática 💧","Planta do semiárido 🌵"], correct: 1, elogio: "Correto!", feedback: "O aguapé é uma planta aquática — vive na água com caules e folhas que flutuam!" },
+  { text: "Para que servem os espinhos do cacto (mandacaru)?", options: ["Para se defender de animais 🐾","Para diminuir a perda de água 💧","Para capturar insetos 🐛"], correct: 1, elogio: "Isso!", feedback: "Os espinhos do cacto ajudam a diminuir a perda de água — perfeito para o ambiente semiárido!" },
+  { text: "Como as plantas terrestres se fixam no solo?", options: ["Com os espinhos 🌵","Com as folhas 🍃","Com as raízes 🌱"], correct: 2, elogio: "Perfeito!", feedback: "As raízes fixam as plantas terrestres no solo e absorvem água e nutrientes." },
+  { text: "O cacto vive em ambientes com muita ou pouca água?", options: ["Muita água 🌊","Pouca água 🏜️","Água salgada 🧂"], correct: 1, elogio: "Correto!", feedback: "O cacto é adaptado ao semiárido, onde chove muito pouco. Por isso guarda água no caule!" },
+  { text: "A laranjeira é uma planta aquática ou terrestre?", options: ["Aquática 💧","Terrestre 🌳","Aquática e terrestre 🌿"], correct: 1, elogio: "Isso!", feedback: "A laranjeira é terrestre — cresce no solo com raízes fixas, em ambientes úmidos." },
+  { text: "O que as folhas do aguapé ajudam a fazer?", options: ["Absorver luz do sol ☀️","Flutuar na água 🌊","Guardar água 💧"], correct: 1, elogio: "Correto!", feedback: "As folhas e os caules do aguapé são adaptados para flutuar na superfície da água." },
+  { text: "Em que ambiente vive o aguapé?", options: ["No deserto 🏜️","Na água — rios, lagos e lagoas 🌊","Na montanha ⛰️"], correct: 1, elogio: "Muito bem!", feedback: "O aguapé é uma planta aquática que vive em rios, lagos e lagoas." },
+  { text: "Por que é importante preservar o ambiente onde as plantas vivem?", options: ["Para que continuem bonitas 🌸","Para que possam sobreviver e os animais também 🌿","Porque as plantas não precisam do ambiente ❌"], correct: 1, elogio: "Perfeito!", feedback: "As plantas precisam do seu ambiente específico para sobreviver — e com elas, os animais e nós também!" }
 ];
 let current = 0, score = 0, answered = false;
 function playSound(type) {
@@ -105,8 +105,21 @@ function playSound(type) {
     o.start(); o.stop(ctx.currentTime+0.4);
   }
 }
+// Embaralha as alternativas e atualiza o índice da correta
+function embaralharAlternativas(q, campoOpcoes, campoCorreta) {
+  var originais = q[campoOpcoes];
+  var ordem = originais.map(function(_, i) { return i; });
+  for (var i = ordem.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp;
+  }
+  q[campoOpcoes] = ordem.map(function(k) { return originais[k]; });
+  q[campoCorreta] = ordem.indexOf(q[campoCorreta]);
+}
+
 function renderQuestion() {
   const q = questions[current];
+  embaralharAlternativas(q, 'options', 'correct');
   document.getElementById('q-num').textContent = 'Pergunta ' + (current+1);
   document.getElementById('q-text').textContent = q.text;
   document.getElementById('prog-label').textContent = 'Pergunta ' + (current+1) + ' de 8';
@@ -127,7 +140,7 @@ function selectOption(idx) {
   const fb = document.getElementById('feedback');
   if (idx === q.correct) {
     btns[idx].classList.add('correct'); score++;
-    playSound('correct'); fb.textContent = '✅ ' + q.feedback; fb.className = 'feedback-box correct-fb show';
+    playSound('correct'); fb.textContent = '✅ ' + q.elogio + ' ' + q.feedback; fb.className = 'feedback-box correct-fb show';
   } else {
     btns[idx].classList.add('wrong'); btns[q.correct].classList.add('correct');
     playSound('wrong'); fb.textContent = '❌ ' + q.feedback; fb.className = 'feedback-box wrong-fb show';

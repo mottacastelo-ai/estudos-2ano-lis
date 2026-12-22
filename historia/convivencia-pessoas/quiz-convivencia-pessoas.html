@@ -88,49 +88,70 @@ const questions = [
   {
     q: "O que é convivência? 🤝",
     opts: ["Viver sozinho sem depender de ninguém", "Estar e se relacionar com outras pessoas", "Trabalhar o dia inteiro sem parar"],
-    ans: 1
+    ans: 1,
+    explica: "Conviver é estar junto com outras pessoas, como a família, os colegas e os vizinhos."
   },
   {
     q: "O Quintal dos Pescadores fica em qual cidade? 🐟",
     opts: ["São Paulo", "Salvador", "Niterói"],
-    ans: 2
+    ans: 2,
+    explica: "O Quintal dos Pescadores é um espaço de convivência perto do mar, em Niterói."
   },
   {
     q: "O que é uma comunidade quilombola? 🌿",
     opts: ["Uma cidade grande e moderna", "Comunidade formada por famílias descendentes de africanos escravizados", "Um bairro comercial na capital"],
-    ans: 1
+    ans: 1,
+    explica: "Nessas comunidades vivem famílias que descendem de africanos que foram escravizados."
   },
   {
     q: "A Comunidade Quilombola de Macapazinho fica em qual estado? 🗺️",
     opts: ["Rio de Janeiro", "Pernambuco", "Pará"],
-    ans: 2
+    ans: 2,
+    explica: "Macapazinho é uma comunidade quilombola que fica no estado do Pará."
   },
   {
     q: "O que é um espaço de convivência coletiva? 🏛️",
     opts: ["Um lugar privado só para uma família", "Um espaço onde uma comunidade se encontra e realiza atividades juntos", "Uma escola particular com muitas salas"],
-    ans: 1
+    ans: 1,
+    explica: "Coletivo quer dizer de todos. É um espaço para a comunidade se encontrar."
   },
   {
     q: "O que o Maracatu representa, segundo o livro? 🥁",
     opts: ["Uma forma de convivência e cultura", "Uma tipo de comida típica nordestina", "Um jogo praticado em escolas"],
-    ans: 0
+    ans: 0,
+    explica: "No Maracatu, as pessoas se reúnem e celebram juntas a sua cultura."
   },
   {
     q: "O que precisamos fazer para ter uma boa convivência com os vizinhos? 🏘️",
     opts: ["Fazer barulho sempre que quiser", "Respeitar, ouvir e ajudar uns aos outros", "Nunca conversar para não ter problemas"],
-    ans: 1
+    ans: 1,
+    explica: "Quando há respeito, conversa e ajuda, todos os vizinhos vivem melhor."
   },
   {
     q: "Segundo o livro, as pessoas podem conviver de formas diversas e em... 🌍",
     opts: ["Apenas em escolas e igrejas", "Somente em suas próprias casas", "Diferentes locais da comunidade"],
-    ans: 2
+    ans: 2,
+    explica: "As pessoas convivem em muitos lugares: em casa, na escola, na praça."
   }
 ];
 
 let current = 0, score = 0, answered = false;
 
+// Embaralha as alternativas e atualiza o índice da correta
+function embaralharAlternativas(q, campoOpcoes, campoCorreta) {
+  var originais = q[campoOpcoes];
+  var ordem = originais.map(function(_, i) { return i; });
+  for (var i = ordem.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp;
+  }
+  q[campoOpcoes] = ordem.map(function(k) { return originais[k]; });
+  q[campoCorreta] = ordem.indexOf(q[campoCorreta]);
+}
+
 function loadQuestion() {
   const q = questions[current];
+  embaralharAlternativas(q, 'opts', 'ans');
   document.getElementById('q-num').textContent = `Pergunta ${current + 1}`;
   document.getElementById('question-text').textContent = q.q;
   document.getElementById('prog-label').textContent = `Pergunta ${current + 1} de ${questions.length}`;
@@ -163,7 +184,7 @@ function selectAnswer(idx) {
     fb.className = 'feedback show ok';
     playSound('correct');
   } else {
-    fb.textContent = '❌ Não foi dessa vez! Veja a resposta certa em verde.';
+    fb.textContent = '❌ Não foi dessa vez! Veja a resposta certa em verde. ' + q.explica;
     fb.className = 'feedback show no';
     playSound('wrong');
   }
