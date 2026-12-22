@@ -1,7 +1,7 @@
 # SQUAD.md — Portal Educacional da Lis (2º Ano)
 
 > Mapa organizacional do squad de produção de conteúdo.
-> Última atualização: 2026-06-02
+> Última atualização: 2026-12-22
 
 ---
 
@@ -80,14 +80,15 @@ estudos-2ano/
 
 | Agente | Modelo | Responsabilidade |
 |---|---|---|
-| `analisador-conteudo` | — | Lê PDF do livro didático, mapeia disciplinas e temas, propõe estrutura para aprovação de Léo |
+| `analisador-conteudo` | **Opus 5.6** | Lê PDF do livro didático, mapeia disciplinas e temas, propõe estrutura para aprovação de Léo |
 | `criador-personagem` | — | Cria o personagem de suporte narrativo (metáfora visual do conteúdo) para o tema |
 | `gerador-prompt-hq` | — | Gera `hq-[slug]-prompt.md` com prompts para geração de imagens via Codex Desktop (mín. 300 linhas) |
-| `gerador-atividades` | — | Planeja e gera os arquivos HTML das atividades interativas (autocontidos, CSS+JS inline) |
-| `atualizador-portal` | — | Edita `index.html` para integrar o novo tema (sidebar, tabs, theme-content, contadores) |
-| `verificador-entrega` | — | Valida checklist completo e gera mensagem de conclusão — não cria nem edita arquivos |
+| `gerador-atividades` | **Opus 5.6** | Planeja e gera os arquivos HTML das atividades interativas (autocontidos, CSS+JS inline) |
+| `atualizador-portal` | Sonnet 4.6 | Edita `index.html` para integrar o novo tema (sidebar, tabs, theme-content, contadores) |
+| `verificador-entrega` | Sonnet 4.6 | Valida checklist completo e gera mensagem de conclusão — não cria nem edita arquivos |
+| `revisor-qualidade` | **Opus 5.6** | Audita pedagogia: Teste de Coerência, vazamento de resposta, mão na massa, feedback, terminologia e escopo; roda em paralelo com `verificador-entrega` |
 | `gerador-imagens-hq` | claude-sonnet-4-6 | Escreve JSON de pedido em `.claude/pending/`; polling até Codex confirmar em `.claude/done/` |
-| `publicador-portal` | — | Executa `git add + commit + push` para deploy no GitHub Pages |
+| `publicador-portal` | Haiku 4.5 | Executa `git add + commit + push` para deploy no GitHub Pages |
 | `atualizador-docs` | Haiku 4.5 | Regenera `CONTEUDO.md` lendo `index.html` como fonte primária; roda ao final do pipeline |
 
 ---
@@ -130,6 +131,10 @@ PDF (inputs/livro.pdf) → [analisador-conteudo] → Proposta → ⏸ APROVAÇÃ
 7. Viewer da HQ: sempre `touch-action: auto`, nunca `pan-y pinch-zoom`
 8. Nunca adicionar `::before` com gradiente lateral no container do viewer da HQ
 9. **Pré-requisito para HQ:** Codex Desktop aberto com a automação "Gerar HQs pendentes" ativa antes de iniciar o pipeline — canônicas em `Personagens\2o ano\`, sem ação manual de Léo
+10. **Teste de Coerência** — em toda atividade a instrução é clara, a resposta é possível com o que foi ensinado, e a tela **não a entrega**. Pergunta-chave: "quem nunca estudou o tema acertaria só lendo a tela?". Se sim, redesenhar. Medida, regra e classificação só aparecem depois da tentativa. Ver `gerador-atividades.md` e ERR-016.
+11. **Ao menos uma atividade mão na massa por tema** — manipular, simular, investigar ou construir, no ciclo prever → testar → ver a consequência → ajustar. Quiz, mapa mental, flashcards, memória, lacunas e arrastar em caixas não contam. É proposta já na Fase 0.
+12. **Feedback e embaralhamento** — alternativas embaralhadas a cada partida; feedback de erro explica o conceito sem elogiar. Ver ERR-017.
+13. **Modelos dos agentes** — `claude-opus-5-6` em análise pedagógica, geração de atividades e revisão pedagógica. Modelos menores (Sonnet, Haiku) nas tarefas mecânicas. Imagens continuam no Codex. O modelo fica no campo `model:` de cada agente.
 
 ---
 

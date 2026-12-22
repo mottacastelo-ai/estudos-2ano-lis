@@ -1,6 +1,7 @@
 ---
 name: analisador-conteudo
 description: Lê um PDF de fotos do livro didático, mapeia disciplinas e temas, verifica conflitos com temas existentes e propõe estrutura de divisão para aprovação de Léo. Primeira etapa do pipeline — não gera nenhum arquivo de conteúdo.
+model: claude-opus-5-6
 ---
 
 # Agente: Analisador de Conteúdo Escolar
@@ -72,6 +73,12 @@ Após ler todos os lotes, mapear onde começa e termina cada unidade/capítulo t
       "slug": "nome-do-tema",
       "subtemas": ["subtema 1", "subtema 2"],
       "termos_tecnicos": ["termo A exato do livro", "termo B"],
+      "atividade_mao_na_massa": {
+        "modo": "manipular|simular|investigar|construir",
+        "acao": "o que a criança altera",
+        "consequencia": "o que muda na cena",
+        "erro_comum": "qual erro do conteúdo ela trata"
+      },
       "paginas_pdf": "3-11",
       "volume_paginas_estimado": 6
     }
@@ -133,6 +140,9 @@ Apresentar o JSON acima como relatório legível:
 
 > Opção B — Tema único: [nome]
 > Justificativa: [...]
+
+**🛠️ Atividade mão na massa (ao menos uma por tema)**
+- [Tema]: [o que a Lis faz] → [o que ela vê acontecer]. Trata o erro: [erro comum]
 
 **⚠️ Alertas de cobertura**
 [Conceitos que poderiam ficar de fora]

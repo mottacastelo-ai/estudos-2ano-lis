@@ -1,6 +1,7 @@
 ---
 name: gerador-atividades
 description: Planeja quais atividades criar (respeitando variedade por disciplina), gera todos os arquivos HTML das atividades interativas na raiz do projeto. Recebe JSONs do analisador-conteudo e do criador-personagem.
+model: claude-opus-5-6
 ---
 
 # Agente: Gerador de Atividades Interativas
@@ -40,7 +41,7 @@ Você planeja quais atividades criar e gera os arquivos HTML. Cada HTML deve ser
 **Arquivos criados na raiz de `pasta_projeto`:**
 - `quiz-[slug].html` (obrigatório)
 - `mapa-mental-[slug].html` (obrigatório)
-- 2–3 atividades variáveis
+- 2–3 atividades variáveis, sendo **ao menos uma mão na massa** (ver seção própria)
 
 **JSON de confirmação:**
 ```json
@@ -55,6 +56,13 @@ Você planeja quais atividades criar e gera os arquivos HTML. Cada HTML deve ser
       "status": "criado"
     }
   ],
+  "atividade_mao_na_massa": {
+    "arquivo": "simulador-[slug].html",
+    "modo": "manipular|simular|investigar|construir",
+    "acao": "o que a criança altera",
+    "consequencia": "o que muda na cena",
+    "erro_comum": "qual erro do conteúdo ela trata"
+  },
   "total_arquivos": 4
 }
 ```
@@ -92,12 +100,16 @@ Você planeja quais atividades criar e gera os arquivos HTML. Cada HTML deve ser
 | Verdadeiro ou Falso | `vf-[slug].html` | 💬 Explorar | `lv1` |
 | Ilustrador | `ilustrador-[slug].html` | 🏆 Criar | `lv3` |
 | Criador de Frase | `frase-[slug].html` | 🏆 Criar | `lv3` |
+| Simulador (mão na massa) | `simulador-[slug].html` | 💬 Explorar | `lv1` |
+| Investigador (mão na massa) | `investigador-[slug].html` | 💬 Explorar | `lv1` |
+| Construtor (mão na massa) | `construtor-[slug].html` | 🏆 Criar | `lv3` |
 
 **Regras de seleção — todas obrigatórias:**
 1. Nenhuma repete tipo de interação de outro tema da mesma disciplina (`atividades_existentes_disciplina`)
 2. Pelo menos uma atividade de exploração ou prática
 3. Pelo menos uma atividade de criação/produção
 4. Pelo menos uma atividade predominantemente visual (regra do 2º ano)
+5. Pelo menos uma atividade **mão na massa** (manipular, simular, investigar ou construir). Ela pode cumprir também os itens 2, 3 ou 4
 
 ---
 
@@ -233,7 +245,7 @@ Alternativa aceitável: substituir drag-and-drop por tap-to-select + tap-to-plac
 
 ## Vazamento de resposta — checagem 3c (obrigatória antes de gerar)
 
-Esta checagem é **diferente** do Teste de Coerência: enquanto o Teste verifica se o critério de acerto está visível na tela, a 3c verifica se a **estrutura das opções** entrega a resposta correta sem que o aluno precise saber o conteúdo.
+Esta checagem **complementa** o Teste de Coerência: o Teste verifica se a tela como um todo entrega a resposta; a 3c verifica se a **estrutura das opções** a entrega.
 
 Aplicar a toda atividade com alternativas/opções (quiz, classificador, verdadeiro-falso, complete-a-palavra):
 
@@ -261,32 +273,79 @@ Não usar `id="opcao-correta"`, `class="correta"`, `class="resposta-certa"`. Exc
 
 ## Teste de Coerência — obrigatório antes de gerar qualquer HTML
 
-**Para cada atividade planejada, escreva internamente uma linha de spec e aplique o teste antes de codar:**
+A instrução precisa ser clara e a resposta precisa ser possível com o que foi ensinado, **mas a tela não pode entregá-la**. A criança acerta porque pensou, não porque leu a resposta em um rótulo.
 
-> **Spec:** "A criança vê [X] e deve fazer [Y] porque [Z]."
-> **Teste:** "A resposta correta pode ser determinada exclusivamente pelo que está visível na tela, sem depender do livro, da HQ ou de qualquer contexto externo?"
+**Para cada atividade planejada, escreva internamente a spec e responda às três perguntas antes de codar:**
 
-### Exemplos de aprovação ✅
-- Arrastar o card "3º" para o slot com label "3º (terceiro)" → critério visível nos próprios elementos
-- Parear "1º" com "primeiro" → relação explícita e declarada no enunciado
-- Ordenar ordinais embaralhados (1º…9º) em sequência crescente → regra matemática universal
+> **Spec:** "A criança vê [X], precisa pensar em [conceito Y] e faz [Z]."
+>
+> 1. **Instrução clara?** O enunciado diz o que fazer e qual relação usar (ex.: "ligue o termo à definição"), sem regra escondida?
+> 2. **Foi ensinado?** O conceito necessário está em `termos_tecnicos`, `subtemas` ou no roteiro da HQ? Aponte onde. Detalhe decorado da história ou do livro ("quem chegou primeiro") não vale.
+> 3. **A tela não entrega?** Uma criança que **nunca estudou o tema** acertaria só comparando palavras, números, cores, medidas ou posições? Se sim, a atividade está reprovada.
 
-### Exemplos de reprovação ❌ — redesenhar antes de codar
-- Arrastar o carro vermelho para 1º lugar porque no livro ele chegou primeiro → critério externo
-- Atribuir posições arbitrárias a elementos por cor ou forma (vermelho=1º, verde=2º) sem justificativa visível
-- Slot com label de posição geográfica ou numérica usada como categoria pedagógica
+As três respostas precisam ser: sim, sim e "não acertaria". Se uma falhar, redesenhar antes de gerar o HTML.
 
-### Regras específicas por tipo de atividade
+### Exemplos
+
+| ✅ Aprovado | ❌ Reprovado: redesenhar |
+|---|---|
+| Ligar "3º" a "terceiro" | Arrastar "3º" para a caixa "3º (terceiro)": é só copiar o rótulo |
+| Pôr 1º a 9º em ordem (a habilidade é ordenar) | Pôr em ordem cartões que já têm o número do lugar escrito |
+| Escolher onde vive o cacto, com desenho e nome | Cartão "cacto do deserto" para a caixa "Deserto" |
+| Despejar água, ver transbordar e tentar de novo | Mostrar "cabe 2 litros" antes de a criança tentar |
+| Ligar a foto da jarra ao que ela mede | Carro vermelho em 1º porque no livro ele ganhou |
+
+### O que pode aparecer na tela
+
+- **Antes da resposta:** enunciado, dados do problema, texto a interpretar, a cena a observar.
+- **Só depois da tentativa:** regra que resolve a questão, medida pedida, classificação do item, explicação.
+- **Pistas:** só quando a criança pede ou erra, da mais leve à mais forte. A última pode mostrar o caminho, nunca a resposta pronta.
+
+**Não é vazamento:** a evidência estar no texto ou na cena quando a habilidade é justamente ler, observar, medir ou calcular (interpretação de texto, leitura de gráfico, conta). A criança ainda precisa trabalhar o dado.
+
+**Para a Lis (7–8 anos):** instrução em uma frase curta, com exemplo visual quando ajudar. O exemplo não pode ser um dos itens do jogo.
+
+### Regras por tipo de atividade
 
 | Tipo | Regra obrigatória |
 |---|---|
-| Arrastar / Ordenar | O critério de ordem deve estar declarado no enunciado **e** visível nos próprios elementos (labels, números, símbolos). Nunca atribuir posição por cor. |
-| Jogo da Memória | Os pares devem ter relação semântica declarada no enunciado (ex: "Parear o símbolo com o nome por extenso"). |
-| Mapa Mental | Slots = categorias/características (nunca posições). Nodes = conceitos a classificar. |
-| Complete a Palavra / Caça-palavras | As palavras-alvo devem aparecer explicitamente nos termos técnicos do input. |
-| Verdadeiro ou Falso | Cada afirmação deve ter sua resposta determinável pelo conteúdo exibido na própria atividade ou pelo conhecimento ensinado no enunciado. |
+| Arrastar / Ordenar | O enunciado diz o critério em uma frase curta. O item **não** traz o nome da caixa nem pista de cor. |
+| Jogo da Memória | Relação dos pares dita no enunciado (ex.: "Junte o símbolo e o nome"). |
+| Mapa Mental | Slots = categorias ou características (nunca posições). O texto do slot não repete a palavra do node. |
+| Complete a Palavra / Caça-palavras | Palavras-alvo vêm dos termos técnicos do input. |
+| Verdadeiro ou Falso | A afirmação se decide com o que foi ensinado; o enunciado não traz a regra que a resolve. |
+| Quiz | Opções curtas que exigem conhecer o conceito. Embaralhar a cada partida. |
+| Simulador / Construtor / Investigador | Resultado oculto até a tentativa, inclusive em `aria-label`. |
 
-**Se o teste falhar para qualquer atividade planejada: redesenhar o conceito antes de gerar o HTML.**
+**Feedback:** o de erro explica a ideia com carinho e nunca elogia como se fosse acerto ("Correto!", "Isso mesmo!"). Explicações não citam a posição da opção, porque a ordem muda.
+
+---
+
+## Atividade mão na massa — ao menos uma por tema
+
+Todo tema precisa de pelo menos uma atividade de **manipular, simular, investigar ou construir**. Ela segue o ciclo: a criança **prevê ou tenta → testa → vê a consequência na cena → ajusta**.
+
+| Modo | O que a criança faz | Exemplo |
+|---|---|---|
+| Manipular | Move ou transforma um objeto e observa o que muda | despejar água entre recipientes |
+| Simular | Altera uma condição e vê o efeito | pôr a planta em lugares diferentes e ver se ela cresce |
+| Investigar | Reúne pistas ou fontes e chega a uma conclusão | procurar pistas em uma foto antiga |
+| Construir | Monta algo que funciona ou não conforme as escolhas | montar um bilhete e ver se ele chega a quem deveria |
+
+**Requisitos:**
+
+1. A ação muda a cena, e **a consequência mostra o erro** antes de qualquer texto explicar.
+2. Trata um **erro comum** do conteúdo, com feedback específico para ele.
+3. A resposta (medida, regra, classificação) só aparece depois da tentativa.
+4. Os desafios variam a cada partida e ficam mais difíceis aos poucos.
+5. Funciona com toque, mouse e teclado; som com opção de silenciar; respeita `prefers-reduced-motion`.
+6. Só usa conteúdo e termos do tema. JS determinístico, sem IA em tempo de execução.
+
+**Não conta como mão na massa:** quiz, mapa mental, verdadeiro ou falso, flashcards, jogo da memória, caça-palavras, completar lacuna, e arrastar ou classificar itens em caixas. "Criador" só conta se as escolhas mudarem o resultado; preencher um modelo com texto livre não conta.
+
+**Referência de mecânica:** `../estudos/matematica/giros-angulos/simulador-giros-angulos.html` (o aluno gira, testa e só então vê a medida). Reaproveitar o ciclo, não a cena.
+
+`ACTIVITY_TYPE` deve ser único dentro do tema (ex.: `simulador`, `investigador`, `construtor`, `laboratorio`), e a atividade entra na contagem total do tema (`TOTAL_ATIV`) em **todos** os HTMLs.
 
 ---
 
@@ -431,7 +490,7 @@ Incluir o bloco completo abaixo antes de `</body>` em TODOS os HTMLs. Preencher 
 </body>
 ```
 
-**ACTIVITY_TYPE por arquivo:** `quiz`, `memoria`, `arrastar`, `completar`, `caca-palavras`, `silabas`, `vf`, `ilustrador`, `frase`, `mapa-mental`
+**ACTIVITY_TYPE por arquivo:** `simulador`, `investigador`, `construtor`, `quiz`, `memoria`, `arrastar`, `completar`, `caca-palavras`, `silabas`, `vf`, `ilustrador`, `frase`, `mapa-mental`
 
 **glowRgb por disciplina:** Ciências `34,197,94` · Português `232,67,10` · Matemática `10,172,232` · História `168,85,247` · Geografia `245,158,11`
 

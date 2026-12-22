@@ -445,10 +445,54 @@ Ao gerar o HTML dos nós/cartas arrastáveis, o `gerador-atividades` colocou a r
 
 ---
 
+## ERR-016 — Atividade em que a tela entrega a resposta
+
+**Arquivos afetados:** qualquer atividade gerada com a regra antiga; caso de origem no portal do 5º ano (treino de Giros e Ângulos)
+**Data:** 2026-12-22
+**Tipo:** Regra pedagógica da squad
+
+### Causa raiz
+
+O antigo "Teste de Coerência" exigia que a resposta pudesse ser determinada **exclusivamente pelo que está visível na tela**. A intenção era evitar critério escondido, mas a regra empurrava o gerador a escrever a solução na própria atividade. A criança acertava comparando rótulos ou lendo a regra, sem usar o conceito.
+
+### Correção aplicada
+
+O teste passou a ter três perguntas: a instrução é clara? O conteúdo foi ensinado? Quem nunca estudou o tema acertaria só lendo a tela? A última precisa ser "não". Os revisores reprovam com `resposta_na_tela`.
+
+### Regra para a squad
+
+- Critério declarado no enunciado, sim. Resposta no item, na legenda ou na dica inicial, nunca.
+- Medida, regra e classificação só aparecem depois da tentativa, inclusive em `aria-label`.
+- Dado para ler, observar, medir ou calcular pode estar na tela quando essa é a habilidade treinada.
+- Todo tema tem ao menos uma atividade mão na massa. Referência: `../estudos/matematica/giros-angulos/simulador-giros-angulos.html`.
+
+---
+
+## ERR-017 — Quiz que elogia o erro ou tem alternativas em ordem fixa
+
+**Arquivos afetados:** 26 quizzes do portal
+**Data:** 2026-12-22 (corrigido na branch `melhorias-opus`)
+**Tipo:** Feedback e vazamento de posição
+
+### Causa raiz
+
+A mesma explicação, começando com "Correto!" ou "Exato!", era mostrada a quem acertava e a quem errava. Além disso, as alternativas ficavam na ordem escrita no código, e bastava decorar a posição ao jogar de novo.
+
+### Regra para a squad
+
+- O elogio fica fora do texto da explicação e só é exibido no acerto.
+- Embaralhar as opções a cada partida, inclusive em "Jogar de novo", mantendo o gabarito ligado à opção.
+- A explicação nunca cita posição ("a segunda opção", "letra B").
+
+---
+
 ## Checklist anti-bug para `gerador-atividades`
 
 Antes de finalizar qualquer HTML de atividade, verificar:
 
+- [ ] Quem nunca estudou o tema erraria ou teria de adivinhar? Medida, regra e categoria estão ocultas até a tentativa? (ERR-016)
+- [ ] O tema tem ao menos uma atividade mão na massa? (ERR-016)
+- [ ] O feedback de erro não elogia, e as alternativas são embaralhadas a cada partida? (ERR-017)
 - [ ] Cada item de classificação/pareamento tem correspondência literal na HQ ou em `termos_tecnicos`? (ERR-001)
 - [ ] Para atividades "Complete a Palavra": índice `fixed[i]` conferido caractere a caractere para toda palavra? (ERR-002)
 - [ ] Nenhuma `var` global usa nome proibido (`history`, `name`, `location`, `event`, `status`, `top`)?

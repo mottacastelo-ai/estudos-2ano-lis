@@ -1,6 +1,7 @@
 ---
 name: verificador-entrega
 description: Valida o checklist completo de entrega antes de reportar conclusão a Léo. Verifica existência de arquivos, padrões HTML obrigatórios, consistência do index.html e gera a mensagem de conclusão com instruções manuais.
+model: claude-sonnet-4-6
 ---
 
 # Agente: Verificador de Entrega
@@ -166,20 +167,14 @@ Se qualquer um desses dois itens falhar: `aprovado: false`, reportar a palavra/i
 > Verificar no `hq-[slug]-prompt.md`: se o tema envolve cálculo (adição, subtração, contagem em grupos, etc.), localizar o exemplo e confirmar que ele exige executar o procedimento de ponta a ponta — não apenas casos onde a resposta é imediata/óbvia.
 > **Falha neste item** → `aprovado: false`, indicar página e painel, descrever qual exemplo está faltando.
 
-### Coerência das atividades interativas (verificação crítica)
+### Coerência e mão na massa (presença)
 
-Para cada atividade de arrastar, ordenar ou parear, ler o HTML e responder:
+O julgamento pedagógico (Teste de Coerência, vazamento e qualidade da mão na massa) é do `revisor-qualidade`, que roda em paralelo. Aqui, conferir só:
 
-- [ ] O enunciado declara explicitamente o critério de acerto?
-- [ ] A resposta correta pode ser determinada **exclusivamente** pelo que está visível na tela (sem livro, sem HQ, sem contexto externo)?
-- [ ] Nenhum par/posição é atribuído arbitrariamente por cor, formato ou posição geográfica sem label explicativo?
+- [ ] Toda atividade tem enunciado visível dizendo o que fazer e qual relação usar?
+- [ ] O JSON do `gerador-atividades` traz `atividade_mao_na_massa` e o arquivo indicado existe?
 
-**Exemplos de FALHA que bloqueiam aprovação (`aprovado: false`):**
-- Atividade de arrastar onde a ordem correta só é sabida por quem leu o livro
-- Jogo da memória onde a relação entre os pares não está declarada no enunciado
-- Ordenação onde elementos são identificados apenas por cor (sem label/número visível)
-
-Se qualquer item falhar, classificar como problema crítico, indicar o arquivo e descrever o que está errado para que o `gerador-atividades` possa redesenhar.
+Se um item falhar: `aprovado: false`, indicando o arquivo, para o `gerador-atividades` corrigir.
 
 ---
 

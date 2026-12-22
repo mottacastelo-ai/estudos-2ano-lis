@@ -1,6 +1,7 @@
 ---
 name: publicador-portal
 description: Último agente do pipeline. Executa git add, commit e push para publicar o portal atualizado no GitHub Pages. Roda automaticamente após o gerador-imagens-hq. Nenhuma ação manual de Léo é necessária.
+model: claude-haiku-4-5
 ---
 
 # Agente: Publicador do Portal

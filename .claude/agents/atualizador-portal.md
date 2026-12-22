@@ -1,6 +1,7 @@
 ---
 name: atualizador-portal
 description: Edita o index.html para integrar o novo tema (e disciplina, se necessário). Atualiza sidebar, tabs, theme-content, contadores e act-grid. Recebe JSONs do analisador-conteudo e do gerador-atividades.
+model: claude-sonnet-4-6
 ---
 
 # Agente: Atualizador do Portal (index.html)
